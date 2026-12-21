@@ -7,7 +7,7 @@
   /* ===== 2.7 ===== */
   T("2-7", "Does it move? Static or kinetic", R`A push on an object at rest, with $μ_s$ and $μ_k$ given.`, [R`Find the static limit $μ_sF_N$.`, R`Push at or below the limit: friction equals the push and $a = 0$.`, R`Push above it: use $μ_kF_N$.`], 0);
   T("2-7", "Sliding to a stop", R`A block already moving on a rough level floor with nothing pushing it.`, [R`Friction is the net force, so $a = μ_kg$ backward.`, R`Then the motion equation without time.`], {
-    q: R`A 3.0 kg box slides onto a rough level floor at 6.0 m/s and stops after 4.5 m. (a) Find the coefficient of kinetic friction. (b) How far would a 6.0 kg box slide?`,
+    q: R`A 3.0 kg box slides onto a rough level floor at 6.0 m/s and stops after 4.5 m. (a) Find the coefficient of kinetic friction. (b) How far would a 6.0 kg box slide at the same starting speed on the same floor?`,
     g: [R`m = \b{3.0~kg}`, R`v_0 = \b{6.0~m/s}, v = \b{0~m/s}`, R`Δx = \b{4.5~m}`, G], f: [R`#(a) $μ_k$  (b) the distance for 6.0 kg`],
     fbd: () => fbd("the box (moving right)", [["F_g = 30 N", -90, 30, "f-w"], ["F_N = 30 N", 90, 30, "f-n"], ["F_f = 12 N", 180, 12, "f-f"]]),
     s: [["Acceleration from the motion", R`\p{a = \frac{v^2 − v_0^2}{2Δx}}`, R`a = \frac{0 − (\b{6.0~m/s})^2}{2(\b{4.5~m})} = −4.0~m/s²`], ["(a) Friction is the only horizontal force", R`\p{μ_kmg = ma}\t{ (sizes), so }\p{μ_k = \frac{a}{g}}`, R`\r{μ_k} = \frac{4.0~m/s²}{\b{10~m/s²}} = 0.40`], ["(b) The mass cancelled", R`\r{Δx} = 4.5~m`]],
@@ -97,7 +97,7 @@
     s: [["What the circle needs", R`\p{F_{needed} = \frac{mv^2}{r}}`, R`F_{needed} = \frac{(\b{1000~kg})(\b{10~m/s})^2}{\b{40~m}} = 2500~N`, R`F_g = (\b{1000~kg})(\b{10~m/s²}) = 10,000~N`], ["(a) Hill: the center is below", R`\p{F_N = mg − \frac{mv^2}{r}}`, R`\r{F_N} = 10,000~N − 2500~N = 7500~N`], ["(b) Dip: the center is above", R`\p{F_N = mg + \frac{mv^2}{r}}`, R`\r{F_N} = 10,000~N + 2500~N = 12,500~N`], ["(c) Contact is lost when the normal force is zero", R`\p{mg = \frac{mv^2}{r}}\t{, so }\p{v^2 = gr}`, R`\r{v}^2 = (\b{10~m/s²})(\b{40~m}) = 400~m²/s²`, R`\r{v} = \sqrt{400~m²/s²} = 20~m/s`]],
     a: R`(a) $7500~N$. (b) $12,500~N$. (c) $20~m/s$`, w: R`The net force must point at the center. On the hill gravity has to win, and in the dip the road has to win.` });
   T("2-9", "Stuck to a spinning wall", R`The rotor ride, or a motorcycle inside a drum.`, [R`The normal force points in and does the turning.`, R`Friction points up and holds the weight.`], {
-    q: R`Riders stand against the wall of a drum of radius 3.0 m. μs = 0.30. How fast must the wall move so they do not slide down when the floor drops?`,
+    q: R`Riders stand against the wall of a drum of radius 3.0 m. μs = 0.30. What is the slowest speed, in m/s, that the wall can move so they do not slide down when the floor drops?`,
     g: [R`r = \b{3.0~m}`, R`μ_s = \b{0.30}`, G], f: [R`#the slowest speed $v$`],
     fbd: () => fbd("a rider (center is to the left)", [["F_g", -90, 30, "f-w"], ["F_f", 90, 30, "f-f"], ["F_N", 180, 100, "f-n"]]),
     s: [["The wall's push turns the rider", R`\p{F_N = \frac{mv^2}{r}}`], ["Friction at its maximum holds the weight", R`\p{μ_s\frac{mv^2}{r} = mg}`, R`\p{v^2 = \frac{gr}{μ_s}}`], ["Put the numbers in", R`\r{v}^2 = \frac{(\b{10~m/s²})(\b{3.0~m})}{\b{0.30}} = 100~m²/s²`, R`\r{v} = \sqrt{100~m²/s²} = 10~m/s`]],
@@ -161,7 +161,7 @@
   T("3-3", "Gravitational energy far from a planet", R`Heights that are not small next to the planet's radius.`, [R`Use $U = −GMm/r$ with $r$ from the center.`, R`$mgh$ only works near the ground.`, R`Farther away means less negative, which is more.`], {
     q: R`A 500 kg probe is raised from Earth's surface to a height of one Earth radius. Find the change in gravitational potential energy (a) correctly and (b) with $mgh$. Earth: M = 5.97 × 10²⁴ kg, R = 6.37 × 10⁶ m.`,
     g: [R`m = \b{500~kg}`, R`M = \b{5.97 × 10^{24}~kg}`, R`r_1 = R = \b{6.37 × 10^{6}~m}, r_2 = 2R`, R`G = \b{6.67 × 10^{−11}~N·m²/kg²}`, G], f: [R`#$ΔU$ both ways`],
-    s: [["(a) Energy at the surface", R`\p{U = −\frac{GMm}{r}}`, R`U_1 = −\frac{(\b{6.67 × 10^{−11}~N·m²/kg²})(\b{5.97 × 10^{24}~kg})(\b{500~kg})}{\b{6.37 × 10^{6}~m}} = −3.13 × 10^{10}~J`], ["Twice the distance is half the size", R`U_2 = \frac{−3.13 × 10^{10}~J}{2} = −1.56 × 10^{10}~J`, R`\r{ΔU} = −1.56 × 10^{10}~J − (−3.13 × 10^{10}~J) = 1.57 × 10^{10}~J`], ["(b) The close-up formula", R`\p{ΔU = mgh}`, R`ΔU = (\b{500~kg})(\b{10~m/s²})(\b{6.37 × 10^{6}~m}) = 3.2 × 10^{10}~J`]],
+    s: [["(a) Energy at the surface", R`\p{U = −\frac{GMm}{r}}`, R`U_1 = −\frac{(\b{6.67 × 10^{−11}~N·m²/kg²})(\b{5.97 × 10^{24}~kg})(\b{500~kg})}{\b{6.37 × 10^{6}~m}} = −3.126 × 10^{10}~J`], ["Twice the distance is half the size", R`U_2 = \frac{−3.126 × 10^{10}~J}{2} = −1.563 × 10^{10}~J`, R`\r{ΔU} = −1.563 × 10^{10}~J − (−3.126 × 10^{10}~J) = 1.56 × 10^{10}~J`], ["(b) The close-up formula", R`\p{ΔU = mgh}`, R`ΔU = (\b{500~kg})(\b{10~m/s²})(\b{6.37 × 10^{6}~m}) = 3.2 × 10^{10}~J`]],
     a: R`(a) $1.6 × 10^{10}~J$. (b) $mgh$ gives $3.2 × 10^{10}~J$, twice too much`, w: R`Gravity gets weaker on the way up, so climbing costs less than $mgh$ says. That formula treats $g$ as constant.` });
 
   /* ===== 3.4 ===== */
@@ -189,8 +189,8 @@
     q: R`A 3.0 kg block starts up a 30° ramp at 10 m/s. μk = 0.20. (a) How far along the ramp does it go? (b) How much energy becomes heat?`,
     g: [R`m = \b{3.0~kg}`, R`v_0 = \b{10~m/s}`, R`θ = \b{30°}`, R`μ_k = \b{0.20}`, G], f: [R`#(a) $d$  (b) the heat`],
     fbd: () => fbd("the block going up", [["F_g = 30 N", -90, 30, "f-w"], ["F_N = 26 N", 120, 26, "f-n"], ["F_f = 5.2 N", 210, 5.2, "f-f", { lx: -8, ly: 14, a: "end" }]], { ramp: 30 }),
-    s: [["(a) Energy equation. The mass cancels.", R`\p{\frac{1}{2}mv_0^2 = mgd \sinθ + μ_kmg \cosθ d}`, R`\p{d = \frac{v_0^2}{2g(\sinθ + μ_k \cosθ)}}`, R`\r{d} = \frac{(\b{10~m/s})^2}{2(\b{10~m/s²})(\sin\b{30°} + (\b{0.20}) \cos\b{30°})} = 7.4~m`], ["(b) Heat", R`\p{Q = μ_kmg \cosθ d}`, R`\r{Q} = (\b{0.20})(\b{3.0~kg})(\b{10~m/s²})(\cos\b{30°})(7.4~m) = 38~J`]],
-    a: R`(a) $d = 7.4~m$. (b) $38~J$`, w: R`It starts with 150 J. About 111 J goes into height and 38 J into heat (the last joule is rounding).` });
+    s: [["(a) Energy equation. The mass cancels.", R`\p{\frac{1}{2}mv_0^2 = mgd \sinθ + μ_kmg \cosθ d}`, R`\p{d = \frac{v_0^2}{2g(\sinθ + μ_k \cosθ)}}`, R`\r{d} = \frac{(\b{10~m/s})^2}{2(\b{10~m/s²})(\sin\b{30°} + (\b{0.20}) \cos\b{30°})} = 7.43~m`], ["(b) Heat", R`\p{Q = μ_kmg \cosθ d}`, R`\r{Q} = (\b{0.20})(\b{3.0~kg})(\b{10~m/s²})(\cos\b{30°})(7.43~m) = 39~J`]],
+    a: R`(a) $d = 7.4~m$. (b) $39~J$`, w: R`It starts with 150 J. About 111 J goes into height and 39 J into heat.` });
   T("3-4", "Slide, then fly off a table", R`A ramp that ends in a horizontal launch.`, [R`Energy for the speed at the edge.`, R`Fall time from the table height.`, R`Range = speed × time.`], {
     q: R`A 0.20 kg block slides from rest down a frictionless ramp, 0.45 m high, to the edge of a 0.80 m table and leaves horizontally. How far from the table does it land?`,
     g: [R`H = \b{0.45~m}`, R`h = \b{0.80~m}`, G], f: [R`#the distance $Δx$`],
