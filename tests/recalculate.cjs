@@ -38,6 +38,14 @@ for (const l of LESSONS) { l.problems.forEach(p => walk(p, l.n + " " + p.title))
 for (const t of TYPES) if (t.prob) walk(t.prob, t.id + " " + t.name);
 for (const q of PRACTICE) q.o.forEach(o => { lineCheck(o[0], q.id); lineCheck(o[1], q.id); });
 for (const f of FRQS) f.sol.forEach(s => walk(s, f.id + " " + s.l));
+/* the labs' physics against answers worked out by hand */
+(0, eval)(fs.readFileSync(path.join(js, "labs.js"), "utf8"));
+const P = LABPHYS, near = (name, got, want, tol = 0.005) => { checked++; if (Math.abs(got - want) > tol * Math.abs(want) + 1e-6) bad.push(`lab ${name}: ${got} should be ${want}`); };
+{ const q = P.proj({ v0: 20, th: 30, h: 15 }); near("projectile time", q.T, 3); near("projectile range", q.R, 51.96); near("projectile height", q.H, 20); near("projectile level range", P.proj({ v0: 20, th: 45, h: 0 }).R, 40); }
+{ const q = P.atw({ m1: 5, m2: 3, us: 0.3, uk: 0.2 }); near("table a", q.a, 2.5); near("table tension", q.T, 22.5); const e = P.atw({ m1: 5, m2: 1.5, us: 0.3, uk: 0.2 }); near("table at the limit a", e.a, 0); near("table at the limit friction", e.fr, 15); near("table below the limit friction", P.atw({ m1: 5, m2: 1, us: 0.3, uk: 0.2 }).fr, 10); }
+{ const q = P.rampPhys({ th: 30, m: 5, us: 0.5, uk: 0.25 }); near("ramp a", q.a, 2.8349); near("ramp a, other mass", P.rampPhys({ th: 30, m: 20, us: 0.5, uk: 0.25 }).a, 2.8349); near("ramp at the limit a", P.rampPhys({ th: Math.atan(0.5) * 180 / Math.PI, m: 5, us: 0.5, uk: 0.25 }).a, 0); near("ramp at rest friction", P.rampPhys({ th: 20, m: 5, us: 0.5, uk: 0.25 }).fr, 17.101); }
+{ const q = P.circPhys({ m: 0.5, r: 0.6, v: 5 }); near("circle top", q.Tt, 15.833); near("circle bottom", q.Tb, 45.833); near("circle 6mg", q.Tb - q.Tt, 30); near("circle slowest", q.vmin, 2.4495); const s = { m: 0.5, r: 0.6, v: 1 }, qs = P.circPhys(s), f = P.circPath(s).find(z => z.free); near("circle slack angle", f.y / s.r, (qs.vb2 - 2 * 10 * s.r) / (3 * 10 * s.r), 0.01); }
+{ const c = P.coast({ h1: 45, h2: 25, m: 500, f: 0 }), at = x => c.pts.find(p => p.x >= x - 1e-9); near("coaster valley", Math.sqrt(2 * at(50).K / 500), 30); near("coaster hill", Math.sqrt(2 * at(85).K / 500), 20); const r = P.coast({ h1: 45, h2: 25, m: 500, f: 600 }); r.pts.forEach(p => { if (Math.abs(p.K + p.U + p.Q - r.E) > 1e-6) bad.push("coaster energy does not add up"); }); near("coaster too low", P.coast({ h1: 20, h2: 30, m: 500, f: 0 }).pts[P.coast({ h1: 20, h2: 30, m: 500, f: 0 }).stop].y, 20, 0.01); }
 console.log(`Lessons ${LESSONS.length}, derivations ${DERIV.length}, problem types ${TYPES.length} (${TYPES.filter(t => t.prob).length} new), lines recalculated: ${checked}`);
 console.log(bad.length ? "MISMATCHES:\n" + bad.join("\n") : "Every line agrees to within rounding (2.5%).");
 if (odd.length) console.log("Could not read:\n" + odd.join("\n"));

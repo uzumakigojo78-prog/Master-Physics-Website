@@ -264,7 +264,7 @@
             const pts = []; for (let x = -1; x <= 0.001; x += 0.04) pts.push([p.X(x), p.Y(1 - x * x)]);
             let s = p.s.replace(/<line [^>]*class="axis"\/>/, "") + line(p.X(0), 36, p.X(0), 210, "axis") + poly(pts, "thick") + line(p.X(0), p.Y(1), p.X(1), p.Y(1), "thick");
             s += txt(p.X(-1), 230, "−x_0", { c: "tick" }) + txt(p.X(0), 230, "0", { c: "tick" }) + txt(p.X(1), 230, "+x_0", { c: "tick" }) + txt(p.X(1) + 18, 214, "x", { c: "lab" }) + txt(p.X(0) - 8, 32, "K", { c: "lab", a: "end" });
-            s += txt(p.X(0.5), p.Y(1) - 12, "flat: no force, so K is constant") + txt(p.X(-0.68) + 26, p.Y(0.36), "½k(x_0² − x²)", { a: "start" });
+            s += txt(p.X(0.04), p.Y(1) + 20, "flat: no force, K is constant", { a: "start" }) + txt(p.X(-0.68) + 26, p.Y(0.36), "½k(x_0² − x²)", { a: "start" });
             return svg(470, 246, s, "K starts at zero at minus x zero, rises steeply and curves over to its greatest value at x equals 0, then stays constant.");
           }, steps: [
           ["From −x₀ to 0", R`The graph starts at zero and follows $K = ½k(x_0² − x²)$, an upside-down parabola. It is steepest at the start, where the spring pushes hardest, and it levels off at $x = 0$, where the spring stops pushing. The slope of a $K$–$x$ graph is the net force.`],

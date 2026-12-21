@@ -385,7 +385,9 @@
       return s.pos < lim / 13.5 - 1e-6;
     }, label: "Play" },
     draw(s, W) {
-      const c = coast(s), lim = c.stop === null ? 1350 : c.stop, want = Math.round(s.pos / 100 * 1350), i = Math.min(want, lim), p = c.pts[i], stopped = c.stop !== null && want >= lim;
+      const c = coast(s), lim = c.stop === null ? 1350 : c.stop, want = Math.round(s.pos / 100 * 1350), i = Math.min(want, lim), stopped = c.stop !== null && want >= lim, q0 = c.pts[i];
+      /* where it stops, all the energy that is not heat is height */
+      const p = stopped ? Object.assign({}, q0, { K: 0, U: c.E - q0.Q, y: (c.E - q0.Q) / (s.m * g) }) : q0;
       const K = Math.max(0, p.K), v = Math.sqrt(2 * K / s.m);
       const w = Math.min(W, 560), H = 280, top = 40, sx = (w - 40) / 135, sy = (H - top - 44) / 52, X = x => 20 + x * sx, Y = y => H - 38 - y * sy;
       let o = ground(8, w - 8, Y(0) + 14);
