@@ -62,7 +62,7 @@
     } else if (o.shape === "ball") s += circ(cx, cy, 17, "ghost");
     else if (o.shape !== "none") s += rect(cx - 26, cy - 18, 52, 36, "ghost");
     const words = [];
-    const say = d => { d = ((d % 360) + 360) % 360; return ["right", "up and right", "up", "up and left", "left", "down and left", "down", "down and right"][Math.round(d / 45) % 8]; };
+    const say = d => { d = ((d % 360) + 360) % 360; const off = Math.min(d % 90, 90 - d % 90); if (off > 2) { const up = d < 180, rt = d < 90 || d > 270, k = Math.round(d % 180 > 90 ? 180 - d % 180 : d % 180); return `${up ? "up" : "down"} and to the ${rt ? "right" : "left"}, ${k} degrees ${up ? "above" : "below"} horizontal`; } return ["right", "up and right", "up", "up and left", "left", "down and left", "down", "down and right"][Math.round(d / 45) % 8]; };
     forces.forEach(q => {
       const L = Math.max(o.min || 16, q[2] / max * len), t = rad(q[1]);
       const e = q[4] || {};
