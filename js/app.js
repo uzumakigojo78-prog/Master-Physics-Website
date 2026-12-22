@@ -27,7 +27,7 @@
   LESSONS.forEach(l => l.quiz.forEach((q, i) => { QUIZ[`${l.id}-${i + 1}`] = Object.assign({ topic: l.id }, q); }));
   PRACTICE.forEach(q => { QUIZ[q.id] = q; });
   /* the first option in the data is right; show the options in a fixed shuffled order */
-  function order(id) { return QUIZ[id].o.map((_, i) => i).sort((a, b) => hash(id + "x" + a * 7919) % 1009 - hash(id + "x" + b * 7919) % 1009 || a - b); }
+  function order(id, q) { return (q || QUIZ[id]).o.map((_, i) => i).sort((a, b) => hash(id + "x" + a * 7919) % 1009 - hash(id + "x" + b * 7919) % 1009 || a - b); }
   function quizHTML(id, num, meta) {
     const q = QUIZ[id], pick = store.quiz[id], done = pick !== undefined;
     const opts = order(id).map((k, pos) => {
@@ -104,6 +104,7 @@
       <header><span class="lnum" aria-hidden="true">${l.n}</span><h2 id="h${l.id}"><span class="sr">Topic ${l.n}: </span>${l.title}</h2></header>
       ${l.focus ? '<p class="focus">You said you need more practice here</p>' : ""}
       <p class="idea">${rich(l.idea)}</p>
+      <div class="able"><h3>After this I should be able to</h3><ul>${ABLE[l.id].map(x => `<li>${rich(x)}</li>`).join("")}</ul></div>
       ${l.figs.map(f => figHTML(f, true)).join("")}
       <h3>Key points</h3><ul class="points">${l.points.map(p => `<li>${rich(p)}</li>`).join("")}</ul>
       <h3>In real life</h3><div class="analogy"><p>${rich(l.analogy)}</p></div>
@@ -139,17 +140,14 @@
         <p>I learn best from pictures, models I can change, and real-life comparisons.</p>
         <p>I've been through all of Units 1 to 3 in class once. Work, energy and power is my newest topic. I'm comfortable with free body diagrams and ΣF = ma on boxes, ramps and pulleys. I want more practice with ${["1-5", "2-6", "2-7", "2-9"].map((id, i) => `<a href="#t${id}">${["projectiles", "gravitation", "friction", "circular motion"][i]}</a>`).join(", ").replace(/, ([^,]*)$/, " and $1")}.</p>
         <p><a class="btn solid" href="#level">See what to study next</a></p></div>
-        <div><h2>Mistakes I'm fixing</h2><ul class="slips">${MISTAKES.map(m => `<li><a href="#t${m[1]}">${m[0]}</a><span>${m[2]}</span></li>`).join("")}</ul></div></section>
+        <div><h2>Mistakes I'm fixing</h2><ul class="slips">${MISTAKES.map(m => `<li><a href="#t${m[1]}">${m[0]}</a><span>${m[2]}</span></li>`).join("")}</ul><p style="margin-top:14px"><a href="#mistakes">See all my mistakes and the six checks</a></p></div></section>
       <section class="sec"><h2>All the topics</h2><div class="topics">${[1, 2, 3].map(u => `<div><h3><a href="#unit${u}">Unit ${u}: ${UNITS[u].name}</a></h3><ol>${LESSONS.filter(l => l.unit === u).map(l => `<li><a href="#t${l.id}"><span class="tn">${l.n}</span><span class="tt">${l.title}</span><span>${mark(store.ratings[l.id])}<span class="sr">${RATES[store.ratings[l.id]] || "Not rated"}</span></span></a></li>`).join("")}</ol></div>`).join("")}</div>
         <p style="margin-top:16px">${mark(0)} not rated &nbsp; ${mark(1)} shaky &nbsp; ${mark(2)} getting there &nbsp; ${mark(3)} solid</p></section>
-      <section class="sec"><h2>Go deeper</h2><ul class="lablist"><li><a href="#types">Every problem type<span>${TYPES.length} kinds, each with how to spot it, a plan and a full example</span></a></li><li><a href="#derivations">Every derivation<span>${DERIV.length} formulas built step by step</span></a></li><li><a href="#formulas">Every formula<span>What it means, when to use it, and whether the exam gives it to you</span></a></li></ul></section>
+      <section class="sec"><h2>Go deeper</h2><ul class="lablist"><li><a href="#tests">Tests<span>Scored by lesson, with what to study first</span></a></li><li><a href="#methods">Methods<span>Graphs, straight lines, bar charts, systems, labs and written answers</span></a></li><li><a href="#m-bars">Build an energy bar chart<span>${BARSITS.length} situations, checked for you</span></a></li><li><a href="#types">Every problem type<span>${TYPES.length} kinds, each with how to spot it, a plan and a full example</span></a></li><li><a href="#derivations">Every derivation<span>${DERIV.length} formulas built step by step</span></a></li><li><a href="#formulas">Every formula<span>What it means, when to use it, and whether the exam gives it to you</span></a></li></ul></section>
       <section class="sec"><h2>The color code</h2><div class="code"><div><h3>In words and numbers</h3><dl>
         <div><dt class="c-b">Blue</dt><dd class="c-b">givens: what the problem tells you</dd></div><div><dt class="c-p">Purple</dt><dd class="c-p">formulas</dd></div><div><dt class="c-o">Orange</dt><dd class="c-o">important details</dd></div><div><dt class="c-r">Red</dt><dd class="c-r">what we need to find</dd></div><div><dt class="c-g">Green</dt><dd class="c-g">the final answer</dd></div></dl></div>
         <div><h3>In force diagrams</h3><dl>${arrows.map(a => `<div style="grid-template-columns:74px minmax(0,1fr)"><dt>${`<svg class="dia" width="66" height="22" viewBox="0 0 66 22" aria-hidden="true">${arr(4, 11, 62, 11, a[0])}</svg>`}</dt><dd>${a[1]}: ${a[2]}</dd></div>`).join("")}</dl></div></div></section>
-      <section class="sec"><h2>My class units and these topics</h2><div class="tablewrap"><table><thead><tr><th scope="col">In my class</th><th scope="col">On this site (College Board order)</th></tr></thead><tbody>
-        <tr><th scope="row">Units before Unit 3</th><td>The rest of Units 1 and 2: 1.1 to 1.4, 2.1 to 2.5, 2.7 and 2.8</td></tr>
-        <tr><th scope="row">Unit 3: gravitation, projectiles and circular motion</th><td>${tl("2-6")}<br>${tl("1-5")}<br>${tl("2-9")}</td></tr>
-        <tr><th scope="row">Unit 4: work, energy and power (now)</th><td>${["3-1", "3-2", "3-3", "3-4", "3-5"].map(tl).join("<br>")}</td></tr></tbody></table></div></section>
+      <section class="sec"><h2>My class units and these topics</h2><div class="tablewrap"><table><thead><tr><th scope="col">Lesson in my class</th><th scope="col">On this site (College Board order)</th></tr></thead>${CLASSMAP.map(c => `<tbody><tr><th scope="rowgroup" colspan="2" class="cunit">${c.unit}</th></tr>${c.rows.map(r => `<tr><td>${r[0]} ${r[1]}</td><td>${r[2].map(tl).join("<br>")}${r[3] ? `<br><a href="#${r[3]}">Methods: ${r[3] === "m-bars" ? "energy bar charts" : "read any graph"}</a>` : ""}</td></tr>`).join("")}</tbody>`).join("")}</table></div></section>
       <section class="sec"><h2>Interactive labs</h2><ul class="lablist">${LABLIST.map(l => `<li><a href="#lab-${l[0]}">${l[1]}<span>${l[2]}</span></a></li>`).join("")}</ul></section>
       <section class="sec"><h2>What the exam looks like</h2><div class="tablewrap"><table><thead><tr><th scope="col">Section</th><th scope="col">Questions</th><th scope="col">Time</th><th scope="col">Share of the score</th></tr></thead><tbody>
         <tr><th scope="row">Multiple choice</th><td>42 questions, 4 options each</td><td>85 minutes</td><td>50%</td></tr><tr><th scope="row">Free response</th><td>4 questions, one of each type on the <a href="#practice">Practice page</a></td><td>95 minutes</td><td>50%</td></tr></tbody></table></div>
@@ -222,6 +220,7 @@
       let p = 0, why = "";
       if (r === 1) { p = 100; why = "You rated this Shaky."; } else if (r === 2) { p = 50; why = "You rated this Getting there."; } else if (r === 0 && l.focus) { p = 80; why = "You said you want more practice here."; } else if (r === 0 && l.unit === 3) { p = 40; why = "This is what your class is on now."; } else if (r === 0) { p = 20; why = "Not rated yet."; }
       if (miss) { p += miss * 12; why += ` You missed ${miss} of the ${t.done} questions you answered on it.`; }
+      const [bad, asked] = TESTS.missed(l.id); if (bad) { p += 30 * bad / asked + 15; why += ` On your last test with this topic, you missed ${bad} of ${asked}.`; }
       return { l, p, why: why.trim(), i };
     }).filter(x => x.p > 0).sort((a, b) => b.p - a.p || a.i - b.i).slice(0, 5);
     return `<section class="film pagehead"><div class="wrap"><h1>My level</h1><p>Rate each topic honestly. Shaky topics move to the top of your study list.</p><div class="dots" role="img" aria-label="${counts[3]} solid, ${counts[2]} getting there, ${counts[1]} shaky, ${counts[0]} not rated">${LESSONS.map(l => mark(store.ratings[l.id])).join("")}</div><p>${counts[3]} solid, ${counts[2]} getting there, ${counts[1]} shaky, ${counts[0]} not rated.</p></div></section>
@@ -229,8 +228,10 @@
       <section class="sec"><h2>Study next</h2>${scored.length ? `<ol class="next">${scored.map(x => `<li><a href="#t${x.l.id}">${x.l.n} ${x.l.title}</a><span>${x.why}</span></li>`).join("")}</ol>` : "<p>Every topic is rated Solid. Go to the Practice page and try the free-response questions with a timer.</p>"}</section>
       <section class="sec"><h2>Rate each topic</h2>${[1, 2, 3].map(u => `<h3 style="font-size:1.35rem;font-weight:800;margin:26px 0 8px">Unit ${u}: ${UNITS[u].name}</h3><table class="lvl"><thead><tr><th scope="col">Topic</th><th scope="col">Questions right</th><th scope="col">Problem types</th><th scope="col">Derivations</th><th scope="col">My level</th></tr></thead><tbody>${LESSONS.filter(l => l.unit === u).map(l => { const t = tally(topicQuiz(l.id)); return `<tr><td><a href="#t${l.id}">${l.n} ${l.title}</a></td><td>${t.done ? `${t.right} of ${t.done} answered` : "none yet"}</td><td><a href="#pt${l.id}">${canCount(TYPES.filter(x => x.t === l.id))} of ${TYPES.filter(x => x.t === l.id).length}</a></td><td>${DERIV.some(x => x.t === l.id) ? `<a href="#dt${l.id}">${canCount(DERIV.filter(x => x.t === l.id))} of ${DERIV.filter(x => x.t === l.id).length}</a>` : "none"}</td><td>${rateHTML(l.id)}</td></tr>`; }).join("")}</tbody></table>`).join("")}</section>
       <section class="sec"><h2>Saved answers</h2><p>${all.done ? `You have answered ${all.done} of ${all.all} multiple-choice questions and got ${all.right} right.` : `You have not answered any of the ${all.all} multiple-choice questions yet.`} Everything is saved in this browser only, so another phone or computer starts empty.</p>
-        <div class="filters"><button type="button" class="btn" data-clear="quiz">Clear my quiz answers</button><button type="button" class="btn" data-clear="can">Clear my done marks</button><button type="button" class="btn" data-clear="ratings">Clear my ratings</button></div></section></div>`;
+        <div class="filters"><button type="button" class="btn" data-clear="quiz">Clear my quiz answers</button><button type="button" class="btn" data-clear="tests">Clear my tests</button><button type="button" class="btn" data-clear="can">Clear my done marks</button><button type="button" class="btn" data-clear="ratings">Clear my ratings</button></div></section></div>`;
   }
+
+  const TESTS = makeTests({ store, save, order, weakTopics, quiz: QUIZ, repaint: (top, sel) => { if (top) { render(current); jump(null); main.focus({ preventScroll: true }); } else repaint(sel); } });
 
   /* ---------- hero: a strobe photo of a throw ---------- */
   const strobe = { v: 24, th: 44, raf: 0 };
@@ -272,14 +273,17 @@
   }
 
   /* ---------- routing ---------- */
-  const PAGES = { home, types, derivations, practice, formulas, level, unit1: () => unitPage(1), unit2: () => unitPage(2), unit3: () => unitPage(3) };
-  const TITLES = { home: "", types: "Problem types", derivations: "Derivations", practice: "Practice", formulas: "Formula sheet", level: "My level", unit1: "Unit 1", unit2: "Unit 2", unit3: "Unit 3" };
+  const kit = { fig: f => figHTML(f, true), table: tableHTML };
+  const PAGES = { home, types, derivations, methods: () => CLASSPAGES.methods(kit), mistakes: () => CLASSPAGES.mistakes(kit), practice, tests: () => TESTS.page(), formulas, level, unit1: () => unitPage(1), unit2: () => unitPage(2), unit3: () => unitPage(3) };
+  const TITLES = { home: "", types: "Problem types", derivations: "Derivations", methods: "Methods", mistakes: "Mistakes", practice: "Practice", tests: "Tests", formulas: "Formula sheet", level: "My level", unit1: "Unit 1", unit2: "Unit 2", unit3: "Unit 3" };
   let current = "", clean = [], spy = null;
   function where(h) {
     if (PAGES[h]) return [h, null];
     let m = /^t(\d)-(\d)$/.exec(h); if (m && byId(h.slice(1))) return ["unit" + m[1], h];
     m = /^lab-(\w+)$/.exec(h); if (m) { const l = LESSONS.find(l => l.lab === m[1]); if (l) return ["unit" + l.unit, h]; }
     if (/^frq-[1-4]$/.test(h) || h === "mc" || h === "free-response") return ["practice", h];
+    if (h === "barlab" || /^m-(graphs|lines|bars|system|ratios|labs|justify|labels|g)$/.test(h)) return ["methods", h];
+    if (/^k-(checks|mine|all)$/.test(h)) return ["mistakes", h];
     m = /^([dp])t(\d-\d)$/.exec(h); if (m && byId(m[2])) return [m[1] === "d" ? "derivations" : "types", h];
     if (DERIV.some(d => d.id === h)) return ["derivations", h];
     if (TYPES.some(t => t.id === h)) return ["types", h];
@@ -292,6 +296,7 @@
     document.title = (TITLES[page] ? TITLES[page] + " | " : "") + "AP Physics 1 Study Site";
     if (page === "home") clean.push(mountStrobe());
     main.querySelectorAll("[data-lab]").forEach(el => { const l = mountLab(el, el.dataset.lab); clean.push(l.stop); });
+    const bars = document.getElementById("barlab"); if (bars) clean.push(mountBars(bars));
     updateScore();
     if (page.startsWith("unit")) {
       const links = {}; main.querySelectorAll("[data-toc]").forEach(a => { links["t" + a.dataset.toc] = a; });
@@ -299,7 +304,7 @@
       main.querySelectorAll(".lesson").forEach(l => spy.observe(l));
     }
   }
-  function jump(el) { const b = document.documentElement.style; b.scrollBehavior = "auto"; if (el) el.scrollIntoView(); else window.scrollTo(0, 0); b.scrollBehavior = ""; }
+  function jump(el) { if (el) el.scrollIntoView({ behavior: "instant" }); else jumpY(0); }
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
     if (h === "main") { main.focus(); return; }
@@ -322,12 +327,13 @@
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label); label();
 
   function repaint(sel) { const y = window.scrollY; render(current); jumpY(y); if (sel) { const el = main.querySelector(sel); if (el) el.focus({ preventScroll: true }); } }
-  function jumpY(y) { const b = document.documentElement.style; b.scrollBehavior = "auto"; window.scrollTo(0, y); b.scrollBehavior = ""; }
-  const CLEAR = { quiz: "Clear my quiz answers", can: "Clear my done marks", ratings: "Clear my ratings" };
+  function jumpY(y) { window.scrollTo({ top: y, behavior: "instant" }); }
+  const CLEAR = { quiz: "Clear my quiz answers", tests: "Clear my tests", can: "Clear my done marks", ratings: "Clear my ratings" };
   let armed = null, armTimer = 0;
   main.addEventListener("click", e => {
     const t = e.target.closest("button"); if (!t) return;
     const d = t.dataset;
+    if (TESTS.click(d)) return;
     if (d.k !== undefined) { store.quiz[d.q] = +d.k; save(); redrawQuiz(d.q, ".linkbtn"); }
     else if (d.retry) { delete store.quiz[d.retry]; save(); redrawQuiz(d.retry, ".opt"); }
     else if (d.rate) {
@@ -340,10 +346,11 @@
     else if (d.ff) { ff = d.ff; repaint(`[data-ff="${ff}"]`); }
     else if (d.clear) {
       if (armed !== t) { armed = t; t.textContent = "Press again to clear"; clearTimeout(armTimer); armTimer = setTimeout(() => { if (armed === t) { armed = null; t.textContent = CLEAR[d.clear]; } }, 4000); return; }
-      armed = null; clearTimeout(armTimer); if (d.clear === "quiz") { store.quiz = {}; store.frq = {}; } else if (d.clear === "can") store.can = {}; else store.ratings = {}; save(); repaint(`[data-clear="${d.clear}"]`);
+      armed = null; clearTimeout(armTimer); if (d.clear === "quiz") { store.quiz = {}; store.frq = {}; } else if (d.clear === "tests") { store.test = null; store.tests = []; store.miss = {}; } else if (d.clear === "can") store.can = {}; else store.ratings = {}; save(); repaint(`[data-clear="${d.clear}"]`);
     }
   });
   main.addEventListener("change", e => {
+    if (TESTS.change(e.target)) return;
     const c = e.target.dataset.can;
     if (c) { if (e.target.checked) store.can[c] = 1; else delete store.can[c]; save(); const el = main.querySelector("[data-count]"); if (el) el.textContent = el.dataset.count === "types" ? `${canCount(TYPES)} of ${TYPES.length} marked as solved on my own.` : `${canCount(DERIV)} of ${DERIV.length} marked as done from memory.`; return; }
     const id = e.target.dataset.pt; if (!id) return;

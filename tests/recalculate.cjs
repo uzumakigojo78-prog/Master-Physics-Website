@@ -4,12 +4,12 @@
 const fs = require("fs"), path = require("path");
 global.window = global;
 const js = path.join(__dirname, "..", "js");
-for (const f of ["text.js", "draw.js", "unit1.js", "unit2a.js", "unit2b.js", "unit3.js", "practice.js", "derive.js", "types1.js", "types2.js"]) (0, eval)(fs.readFileSync(path.join(js, f), "utf8"));
+for (const f of ["text.js", "draw.js", "unit1.js", "unit2a.js", "unit2b.js", "unit3.js", "practice.js", "derive.js", "derive2.js", "types1.js", "types2.js", "types3.js", "testbank.js", "classwork.js"]) (0, eval)(fs.readFileSync(path.join(js, f), "utf8"));
 global.math = window.math; global.rich = window.rich;
 
 /* one side of an equation -> a number, or null if it still has letters in it */
 function value(s) {
-  let r = s.replace(/~kW/g, " × 1000");
+  let r = s.replace(/~kW/g, " × 1000").replace(/½/g, "0.5").replace(/¼/g, "0.25").replace(/¾/g, "0.75");
   for (let i = 0; i < 9; i++) r = r.replace(/\\[bprgo]\{((?:[^{}]|\{[^{}]*\}|\{(?:[^{}]|\{[^{}]*\})*\})*)\}/g, "$1");
   r = r.replace(/\\t\{[^}]*\}/g, "").replace(/~[^\s{}(),=;|\[\]]+/g, " ").replace(/(\d),(\d{3})/g, "$1$2").replace(/−/g, "-").replace(/×/g, "*").replace(/[\[]/g, "(").replace(/[\]]/g, ")").replace(/π/g, "(PI)");
   for (let i = 0; i < 9; i++) r = r.replace(/\\frac\{((?:[^{}]|\{[^{}]*\}|\{(?:[^{}]|\{[^{}]*\})*\})*)\}\{((?:[^{}]|\{[^{}]*\}|\{(?:[^{}]|\{[^{}]*\})*\})*)\}/g, "(($1)/($2))").replace(/\\sqrt\{((?:[^{}]|\{[^{}]*\}|\{(?:[^{}]|\{[^{}]*\})*\})*)\}/g, "(SQRT($1))");
@@ -18,7 +18,6 @@ function value(s) {
   if (!r || !/\d/.test(r) || /[a-zA-Zα-ωΔΣ\\{}<>≤≈…:∥⊥]/.test(r.replace(/PI|SQRT|ATAN|SIN|COS|TAN/g, ""))) return null;
   r = r.replace(/(\d|\))\s*(?=\(|ATAN)/g, (m, a) => a + "*").replace(/\*\*\*\(/g, "**(").replace(/\)\s*(?=\d)/g, ")*").replace(/\*\* ?\*\(/g, "**(");
   r = r.replace(/-(\d+(?:\.\d+)?)\*\*/g, "-1*$1**").replace(/-\(/g, "-1*(");
-  r = r.replace(/½/g, "0.5").replace(/¼/g, "0.25").replace(/¾/g, "0.75");
   const d = Math.PI / 180;
   try { const v = Function("PI", "SQRT", "ATAN", "SIN", "COS", "TAN", "return (" + r + ")")(Math.PI, Math.sqrt, x => Math.atan(x) / d, x => Math.sin(x * d), x => Math.cos(x * d), x => Math.tan(x * d)); return Number.isFinite(v) ? v : null; } catch (e) { return undefined; }
 }
@@ -37,6 +36,10 @@ function walk(p, where) { [...p.steps].forEach(s => s.slice(1).forEach(x => line
 for (const l of LESSONS) { l.problems.forEach(p => walk(p, l.n + " " + p.title)); l.points.concat(l.idea, l.analogy).forEach(x => lineCheck(x, l.n + " points")); l.quiz.forEach((q, i) => q.o.forEach(o => { lineCheck(o[0], l.n + " quiz " + i); lineCheck(o[1], l.n + " quiz " + i); })); }
 for (const t of TYPES) if (t.prob) walk(t.prob, t.id + " " + t.name);
 for (const q of PRACTICE) q.o.forEach(o => { lineCheck(o[0], q.id); lineCheck(o[1], q.id); });
+for (const q of TESTBANK) { q.o.forEach(o => { lineCheck(o[0], q.id); lineCheck(o[1], q.id); }); if (q.o.length !== 4 || q.multi && !q.o.some(o => o[2])) bad.push("test question " + q.id + " is not set up right"); }
+/* bar charts: the stored answer must pass, and breaking any one bar must fail */
+BARSITS.forEach((s, i) => { checked++; if (checkBars(i, barAnswer(i)).length) bad.push("bar chart answer: " + s.name); for (const k of Object.keys(barAnswer(i))) { const v = barAnswer(i); v[k] += 1; if (!checkBars(i, v).length) bad.push("bar chart accepts a wrong " + k + ": " + s.name); } });
+for (const l of LESSONS) if (!ABLE[l.id]) bad.push("no goals for " + l.id);
 for (const f of FRQS) f.sol.forEach(s => walk(s, f.id + " " + s.l));
 /* the labs' physics against answers worked out by hand */
 (0, eval)(fs.readFileSync(path.join(js, "labs.js"), "utf8"));

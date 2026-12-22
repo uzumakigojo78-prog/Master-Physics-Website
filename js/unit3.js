@@ -82,7 +82,7 @@
         const one = (x, title, ang, res, cls) => {
           let g = ground(x, x + 190, 120) + rect(x + 60, 84, 50, 36, "obj") + txt(x + 95, 22, title, { b: true });
           const a = rad(ang);
-          g += arr(x + 85, 102, x + 85 + 62 * Math.cos(a), 102 - 62 * Math.sin(a), cls, "F", { lx: x + 85 + 62 * Math.cos(a) + (ang === 180 ? 4 : 10), ly: 102 - 62 * Math.sin(a) - (ang === 180 ? 12 : 4), a: "start" });
+          g += arr(x + 85, 102, x + 85 + 62 * Math.cos(a), 102 - 62 * Math.sin(a), cls, "F", { lx: x + 85 + 62 * Math.cos(a) + (ang === 180 ? 4 : 10), ly: 102 - 62 * Math.sin(a) + (ang === 180 ? -12 : ang === 90 ? 14 : -4), a: "start" });
           g += arr(x + 60, 146, x + 150, 146, "mv", "d", { lx: x + 160, ly: 151, a: "start" });
           return g + txt(x + 95, 176, res);
         };
