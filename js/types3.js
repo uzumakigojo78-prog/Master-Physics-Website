@@ -132,7 +132,7 @@
     g: [R`F_{max} = \b{120~N}`, R`m = \b{8.0~kg}`, G], f: [R`#$a_{max}$`],
     fbd: () => fbd("the bag", [["F = 120 N", 90, 120, pull], ["F_g = 80 N", -90, 80, down]]),
     s: [["Weight", R`F_g = (\b{8.0~kg})(\b{10~m/s²}) = 80~N`], ["Newton's second law, up is positive", R`\p{F − mg = ma}`, R`\r{a_{max}} = \frac{\b{120~N} − 80~N}{\b{8.0~kg}} = 5.0~m/s²`]],
-    a: R`$a_{max} = 5.0~m/s²$ upward`, w: R`At a steady speed the bag only needs 80 N. It is the jerk at the start that tears it.` });
+    a: R`$a_{max} = 5.0~m/s²$ upward`, w: R`At a steady speed the bag only needs 80 N. It tears when you speed it up too quickly, because then the upward force has to be more than 120 N.` });
   T("2-5", "Pull with a hand or with a hanging weight?", R`The same cart is pulled by a 10 N force, then by a 10 N weight on a string.`, [R`Hand: only the cart accelerates.`, R`Hanging weight: the weight also has to accelerate, so the total mass is larger.`, R`Find the tension last. It is less than the weight.`], {
     q: R`A 4.0 kg cart on a frictionless track is pulled (a) by a hand with a steady 10 N, then (b) by a string tied to a hanging 1.0 kg mass, which weighs 10 N. Find the acceleration in each case and the tension in (b).`,
     g: [R`M = \b{4.0~kg}`, R`F = \b{10~N}`, R`m = \b{1.0~kg}`, G], f: [R`#$a$ in (a) and in (b), and $F_T$ in (b)`],
@@ -154,7 +154,7 @@
     g: [R`\t{left: }\b{4m}\t{ at }\b{r}`, R`\t{right: }\b{12m}\t{ at }\b{2r}`], f: [R`#the net force on $m$`],
     fbd: () => fbd("mass m", [["4Gm²/r²", 180, 4, down, { lx: 0, ly: -14 }], ["3Gm²/r²", 0, 3, down, { lx: 6, ly: -14 }]], { shape: "ball", h: 170 }),
     s: [["Pull to the left", R`\p{F = \frac{Gm_1m_2}{r^2}}`, R`F_{\t{left}} = \frac{G(4m)(m)}{r^2} = 4\frac{Gm^2}{r^2}`], ["Pull to the right", R`F_{\t{right}} = \frac{G(12m)(m)}{(2r)^2} = \frac{12}{4}\frac{Gm^2}{r^2} = 3\frac{Gm^2}{r^2}`], ["Subtract, because they are opposite", R`\r{F_{net}} = (4 − 3)\frac{Gm^2}{r^2} = \frac{Gm^2}{r^2}`]],
-    a: R`$F_{net} = \frac{Gm^2}{r^2}$, to the left`, w: R`The mass on the right is three times bigger, but it is twice as far, which costs it a factor of 4. Distance is squared, so it wins.` });
+    a: R`$F_{net} = \frac{Gm^2}{r^2}$, to the left`, w: R`The mass on the right is three times bigger, but it is twice as far, and distance is squared, so its pull is divided by 4. That leaves it a little weaker than the pull from the left.` });
   T("2-6", "Weigh a planet from a graph", R`Force or field strength at several distances. "What should you plot?"`, [R`Write $g = GM(1/r²)$. That is a straight line if you plot $g$ against $1/r²$.`, R`The slope is $GM$. Divide by $G$.`], {
     q: R`A probe measures a planet's field strength at several distances. A graph of g against 1/r² is a straight line through (0.50 × 10⁻¹⁴ 1/m², 2.0 N/kg) and (2.0 × 10⁻¹⁴ 1/m², 8.0 N/kg). Find the planet's mass.`,
     g: [R`(\b{0.50 × 10^{-14}~1/m²}, \b{2.0~N/kg})`, R`(\b{2.0 × 10^{-14}~1/m²}, \b{8.0~N/kg})`, R`G = \b{6.67 × 10^{-11}~N·m²/kg²}`], f: [R`#the mass $M$`],
