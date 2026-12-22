@@ -136,7 +136,7 @@
   T("2-5", "Pull with a hand or with a hanging weight?", R`The same cart is pulled by a 10 N force, then by a 10 N weight on a string.`, [R`Hand: only the cart accelerates.`, R`Hanging weight: the weight also has to accelerate, so the total mass is larger.`, R`Find the tension last. It is less than the weight.`], {
     q: R`A 4.0 kg cart on a frictionless track is pulled (a) by a hand with a steady 10 N, then (b) by a string tied to a hanging 1.0 kg mass, which weighs 10 N. Find the acceleration in each case and the tension in (b).`,
     g: [R`M = \b{4.0~kg}`, R`F = \b{10~N}`, R`m = \b{1.0~kg}`, G], f: [R`#$a$ in (a) and in (b), and $F_T$ in (b)`],
-    fbd: () => fbd("the cart in (b)", [["F_g", -90, 40, down], ["F_N", 90, 40, norm], ["F_T = 8 N", 0, 20, pull]], { len: 80 }) + fbd("the hanging mass in (b)", [["F_g = 10 N", -90, 10, down], ["F_T = 8 N", 90, 8, pull]]),
+    fbd: () => fbd("the cart in (b)", [["F_g", -90, 40, down], ["F_N", 90, 40, norm], ["F_T = 8 N", 0, 8, pull, { dx: 26 }]], { len: 80 }) + fbd("the hanging mass in (b)", [["F_g = 10 N", -90, 10, down], ["F_T = 8 N", 90, 8, pull]]),
     s: [["(a) Hand", R`\p{a = \frac{ΣF}{m}}`, R`\r{a} = \frac{\b{10~N}}{\b{4.0~kg}} = 2.5~m/s²`], ["(b) Both masses are the system", R`\p{a = \frac{mg}{M + m}}`, R`\r{a} = \frac{\b{10~N}}{\b{4.0~kg} + \b{1.0~kg}} = 2.0~m/s²`], ["Tension: now look at the cart alone", R`\p{F_T = Ma}`, R`\r{F_T} = (\b{4.0~kg})(2.0~m/s²) = 8.0~N`]],
     a: R`(a) $2.5~m/s²$. (b) $2.0~m/s²$ with $F_T = 8.0~N$`, w: R`If the tension were a full 10 N, the hanging mass would be balanced and could not speed up.` });
   T("2-5", "Read an elevator's scale graph", R`A graph of a scale reading against time.`, [R`Find the true weight: the reading when the velocity is steady.`, R`Each flat piece: $a = (F_N − mg)/m$.`, R`Build the velocity one piece at a time.`], {
@@ -169,13 +169,13 @@
     s: [["Weight", R`F_g = (\b{1.2~kg})(\b{10~m/s²}) = 12~N`], ["Two friction forces share it", R`\p{2μ_sF_N = mg}`, R`\r{F_N} = \frac{12~N}{2(\b{0.40})} = 15~N`]],
     a: R`$15~N$ from each hand`, w: R`Pushing harder than 15 N does not make friction bigger than the weight. Static friction stays at 6 N on each side, just enough to hold the book.` });
   T("2-7", "Two pushes against each other: smallest μ", R`Opposite pushes and the object does not move.`, [R`Net push = what friction has to cancel.`, R`Set that equal to $μ_sF_N$ for the smallest μ.`], {
-    q: R`Two people push a 4.0 kg box on a level floor, one to the right with 30 N and one to the left with 18 N. The box stays at rest. (a) Find the friction force. (b) What is the smallest possible μs?`,
+    q: R`Two people push a 4.0 kg box on a level floor, one to the right with 30 N and one to the left with 18 N. The box stays at rest. (a) Find the friction force. (b) What is the smallest possible $μ_s$?`,
     g: [R`F_1 = \b{30~N}\t{ right}`, R`F_2 = \b{18~N}\t{ left}`, R`m = \b{4.0~kg}`, G], f: [R`#(a) $F_f$  (b) the smallest $μ_s$`],
     fbd: () => fbd("the box", [["F_g = 40 N", -90, 40, down], ["F_N = 40 N", 90, 40, norm], ["30 N", 0, 30, pull], ["18 N", 180, 18, pull, { dy: -10, lx: -6, ly: -4, a: "end" }], ["F_f = 12 N", 180, 12, fric, { dy: 12, lx: -6, ly: 12, a: "end" }]]),
     s: [["(a) Forces balance", R`\p{ΣF_x = 0}`, R`\r{F_f} = \b{30~N} − \b{18~N} = 12~N\t{, to the left}`], ["(b) Friction can be no more than its limit", R`\p{F_f ≤ μ_sF_N}`, R`\r{μ_s} = \frac{12~N}{(\b{4.0~kg})(\b{10~m/s²})} = 0.30`]],
     a: R`(a) $12~N$ to the left. (b) $μ_s$ is at least $0.30$`, w: R`"At rest" tells you the size of friction. It does not tell you friction is at its limit, so 0.30 is the smallest value, not the only one.` });
   T("2-7", "Friction graph: climb, peak, drop", R`Friction plotted against the pull, or against time.`, [R`Slanted part: static friction matches the pull.`, R`Peak: $μ_sF_N$. Flat part after it: $μ_kF_N$.`], {
-    q: R`A force sensor pulls harder and harder on a 5.0 kg block on a level table. The graph shows the friction force. Find (a) μs, (b) μk and (c) the acceleration when the pull is 25 N.`,
+    q: R`A force sensor pulls harder and harder on a 5.0 kg block on a level table. The graph shows the friction force. Find (a) $μ_s$, (b) $μ_k$ and (c) the acceleration when the pull is 25 N.`,
     scene: () => { const p = plot({ x: 56, y: 34, w: 290, h: 160, xr: [0, 40], yr: [0, 25], xt: [0, 10, 20, 30, 40], yt: [5, 10, 15, 20, 25], xl: "pull (N)", yl: "friction (N)" }); return svg(380, 240, p.s + poly([[p.X(0), p.Y(0)], [p.X(20), p.Y(20)], [p.X(20.6), p.Y(15)], [p.X(40), p.Y(15)]], "thick"), "Friction against pull. It rises in a straight line to 20 newtons at a pull of 20 newtons, then drops to 15 newtons and stays there."); },
     g: [R`m = \b{5.0~kg}`, R`\t{peak} = \b{20~N}, \t{flat} = \b{15~N}`, G], f: [R`#(a) $μ_s$  (b) $μ_k$  (c) $a$ at a pull of 25 N`],
     fbd: () => fbd("the block, pulled with 25 N", [["F_g = 50 N", -90, 50, down], ["F_N = 50 N", 90, 50, norm], ["F = 25 N", 0, 25, pull], ["F_f = 15 N", 180, 15, fric]], { len: 84, w: 380 }),
@@ -378,7 +378,7 @@
   T("3-5", "Car engine with air resistance", R`A car speeds up steadily while drag pushes back.`, [R`The engine force must beat the drag and also give $ma$.`, R`Average power = (ΔK + energy lost to drag) ÷ time.`, R`Power at the end = engine force × final speed.`], {
     q: R`A 1000 kg car goes from rest to 20 m/s in 8.0 s at constant acceleration. Air resistance is a steady 400 N. Find the engine's (a) average power and (b) power at 8.0 s.`,
     g: [R`m = \b{1000~kg}`, R`v = \b{20~m/s}, t = \b{8.0~s}`, R`F_{drag} = \b{400~N}`], f: [R`#(a) $P_{avg}$  (b) $P$ at 8.0 s`],
-    fbd: () => fbd("the car", [["F_g", -90, 3400, down], ["F_N", 90, 3400, norm], ["F = 2900 N", 0, 2900, pull], ["400 N drag", 180, 800, fric]], { w: 380 }),
+    fbd: () => fbd("the car", [["F_g", -90, 3400, down], ["F_N", 90, 3400, norm], ["F = 2900 N", 0, 2900, pull], ["400 N drag", 180, 400, fric, { dx: -26 }]], { w: 380 }),
     s: [["Acceleration and distance", R`a = \frac{\b{20~m/s}}{\b{8.0~s}} = 2.5~m/s²`, R`d = ½(\b{20~m/s})(\b{8.0~s}) = 80~m`], ["(a) Energy the engine supplies", R`K = ½(\b{1000~kg})(\b{20~m/s})^2 = 200,000~J`, R`E_{drag} = (\b{400~N})(80~m) = 32,000~J`, R`\r{P_{avg}} = \frac{200,000~J + 32,000~J}{\b{8.0~s}} = 29,000~W`], ["(b) Engine force times speed", R`\p{F = ma + F_{drag}}`, R`F = (\b{1000~kg})(2.5~m/s²) + \b{400~N} = 2900~N`, R`\r{P} = (2900~N)(\b{20~m/s}) = 58,000~W`]],
     a: R`(a) $29,000~W$, about 39 hp. (b) $58,000~W$, about 78 hp`, w: R`1 hp is 746 W. The force is constant here, so the power grows with the speed, and the final power is twice the average.` });
 })();
