@@ -12,7 +12,7 @@
     scene: () => { let s = line(16, 60, 444, 60, "axis"); [0, 2, 6, 12, 20].forEach((x, i) => { s += circ(26 + x * 20, 60, 6, "obj ink") + txt(26 + x * 20, 84, i + " s", { c: "tick" }); }); [[0, 2], [2, 6], [6, 12], [12, 20]].forEach(q => { s += txt(26 + (q[0] + q[1]) * 10, 44, (q[1] - q[0]) + " m", { c: "tick" }); }); return svg(460, 100, s, "Five oil drops on a road, one per second. The gaps are 2, 4, 6 and 8 meters."); },
     g: [R`Δt = \b{1.0~s}\t{ between drops}`, R`\t{gaps: }\b{2.0~m}, \b{4.0~m}, \b{6.0~m}, \b{8.0~m}`], f: [R`#(a) speeding up or slowing down`, R`#(b) the acceleration $a$`],
     s: [["(a) Look at the gaps", R`#The gaps grow, so the truck covers more ground each second. It is speeding up. Velocity and acceleration arrows both point right.`], ["(b) Average velocity in the first two gaps", R`\p{v_{avg} = \frac{Δx}{Δt}}`, R`v_1 = \frac{\b{2.0~m}}{\b{1.0~s}} = 2.0~m/s`, R`v_2 = \frac{\b{4.0~m}}{\b{1.0~s}} = 4.0~m/s`], ["Change in velocity each second", R`\p{a = \frac{Δv}{Δt}}`, R`\r{a} = \frac{4.0~m/s − 2.0~m/s}{\b{1.0~s}} = 2.0~m/s²`], ["Check", R`#The next gaps give 6.0 m/s and 8.0 m/s. Each step is another 2.0 m/s, so the acceleration really is constant.`]],
-    a: R`(a) Speeding up. (b) $a = 2.0~m/s²$, to the right`, w: R`A motion map is a position graph turned on its side. The gap is the velocity, and the change in the gap is the acceleration.` });
+    a: R`(a) Speeding up. (b) $a = 2.0~m/s²$, to the right`, w: R`Each gap is a displacement. Divide it by the time step to get the average velocity. Here the step is 1.0 s, so the numbers happen to match. With any other time step you must divide.` });
   T("1-2", "Speeding up or slowing down from the signs", R`You are given the signs of $v$ and $a$, or asked what a negative acceleration means.`, [R`Same signs: speeding up.`, R`Opposite signs: slowing down.`, R`The sign of $a$ alone does not tell you.`], {
     q: R`Right is positive. A cart has v = −6.0 m/s and a = −2.0 m/s². (a) Is it speeding up or slowing down? (b) What is its velocity 2.0 s later? (c) What would change if a were +2.0 m/s²?`,
     g: [R`v_0 = \b{−6.0~m/s}`, R`a = \b{−2.0~m/s²}`, R`t = \b{2.0~s}`], f: [R`#(a) speeding up or slowing down`, R`#(b) $v$  (c) $v$ with the other sign`],
@@ -156,9 +156,9 @@
     s: [["Pull to the left", R`\p{F = \frac{Gm_1m_2}{r^2}}`, R`F_{\t{left}} = \frac{G(4m)(m)}{r^2} = 4\frac{Gm^2}{r^2}`], ["Pull to the right", R`F_{\t{right}} = \frac{G(12m)(m)}{(2r)^2} = \frac{12}{4}\frac{Gm^2}{r^2} = 3\frac{Gm^2}{r^2}`], ["Subtract, because they are opposite", R`\r{F_{net}} = (4 − 3)\frac{Gm^2}{r^2} = \frac{Gm^2}{r^2}`]],
     a: R`$F_{net} = \frac{Gm^2}{r^2}$, to the left`, w: R`The mass on the right is three times bigger, but it is twice as far, and distance is squared, so its pull is divided by 4. That leaves it a little weaker than the pull from the left.` });
   T("2-6", "Weigh a planet from a graph", R`Force or field strength at several distances. "What should you plot?"`, [R`Write $g = GM(1/r²)$. That is a straight line if you plot $g$ against $1/r²$.`, R`The slope is $GM$. Divide by $G$.`], {
-    q: R`A probe measures a planet's field strength at several distances. A graph of g against 1/r² is a straight line through (0.50 × 10⁻¹⁴ 1/m², 2.0 N/kg) and (2.0 × 10⁻¹⁴ 1/m², 8.0 N/kg). Find the planet's mass.`,
-    g: [R`(\b{0.50 × 10^{-14}~1/m²}, \b{2.0~N/kg})`, R`(\b{2.0 × 10^{-14}~1/m²}, \b{8.0~N/kg})`, R`G = \b{6.67 × 10^{-11}~N·m²/kg²}`], f: [R`#the mass $M$`],
-    s: [["Slope", R`\p{g = GM(\frac{1}{r^2})}\t{, so the slope is }\p{GM}`, R`\t{slope} = \frac{\b{8.0~N/kg} − \b{2.0~N/kg}}{\b{2.0 × 10^{-14}~1/m²} − \b{0.50 × 10^{-14}~1/m²}}`, R`\t{slope} = \frac{6.0}{1.5 × 10^{-14}} = 4.0 × 10^{14}~N·m²/kg`], ["Mass", R`\p{M = \frac{\t{slope}}{G}}`, R`\r{M} = \frac{4.0 × 10^{14}}{\b{6.67 × 10^{-11}}} = 6.0 × 10^{24}~kg`]],
+    q: R`A probe measures a planet's field strength at several distances. A graph of g against 1/r² is a straight line through (0.50 × 10⁻¹⁴ m⁻², 2.0 N/kg) and (2.0 × 10⁻¹⁴ m⁻², 8.0 N/kg). Find the planet's mass.`,
+    g: [R`(\b{0.50 × 10^{-14}~m⁻²}, \b{2.0~N/kg})`, R`(\b{2.0 × 10^{-14}~m⁻²}, \b{8.0~N/kg})`, R`G = \b{6.67 × 10^{-11}~N·m²/kg²}`], f: [R`#the mass $M$`],
+    s: [["Slope", R`\p{g = GM(\frac{1}{r^2})}\t{, so the slope is }\p{GM}`, R`\t{slope} = \frac{\b{8.0~N/kg} − \b{2.0~N/kg}}{\b{2.0 × 10^{-14}~m⁻²} − \b{0.50 × 10^{-14}~m⁻²}}`, R`\t{slope} = \frac{6.0}{1.5 × 10^{-14}} = 4.0 × 10^{14}~N·m²/kg`], ["Mass", R`\p{M = \frac{\t{slope}}{G}}`, R`\r{M} = \frac{4.0 × 10^{14}}{\b{6.67 × 10^{-11}}} = 6.0 × 10^{24}~kg`]],
     a: R`$M = 6.0 × 10^{24}~kg$`, w: R`A graph of g against r is a curve, and you cannot take one slope from a curve. Plotting against 1/r² straightens it.` });
 
   /* ===== 2.7 ===== */
@@ -186,7 +186,7 @@
     g: [R`m = \b{4.0~kg}`, R`F = \b{24~N}`, R`μ_k = \b{0.50}`, G], f: [R`#$a$ at 0° and at 30°, and what happens near 90°`],
     fbd: () => fbd("the box at 30°", [["F_g = 40 N", -90, 40, down], ["F_N = 28 N", 90, 28, norm, { dx: -8, lx: -8, ly: 4, a: "end" }], ["F = 24 N", 30, 24, pull], ["F_f = 14 N", 180, 14, fric]]),
     s: [["(a) Level pull", R`F_N = 40~N`, R`F_f = (\b{0.50})(40~N) = 20~N`, R`\r{a} = \frac{\b{24~N} − 20~N}{\b{4.0~kg}} = 1.0~m/s²`], ["(b) At 30°", R`\p{F_N = mg − F \sinθ}`, R`F_N = 40~N − (\b{24~N}) \sin\b{30°} = 28~N`, R`F_f = (\b{0.50})(28~N) = 14~N`, R`\r{a} = \frac{(\b{24~N}) \cos\b{30°} − 14~N}{\b{4.0~kg}} = 1.7~m/s²`], ["(c) Near 90°", R`#The forward part of the pull goes to zero, and 24 N cannot lift a 40 N box. The box slows down and stops.`]],
-    a: R`(a) $1.0~m/s²$. (b) $1.7~m/s²$. (c) No forward force, so it stops`, w: R`At small angles you lose little forward pull but a lot of friction. Past some angle the loss wins. Testing the ends shows that there must be a best angle in between.` });
+    a: R`(a) $1.0~m/s²$. (b) $1.7~m/s²$. (c) No forward force, so it stops`, w: R`At small angles you lose little forward pull but a lot of friction. Past some angle the loss wins. The acceleration at 30° is larger than at 0° and larger than near 90°, so there must be a best angle in between.` });
   T("2-7", "Hanging mass hits the floor, block keeps sliding", R`A block on a rough table, pulled by a mass that lands partway.`, [R`Stage 1: both move together. Find $a$, then $v$ when the mass lands.`, R`Stage 2: the string goes slack. Only friction acts, so $a = −μ_kg$.`, R`The end speed of stage 1 starts stage 2.`], {
     q: R`A 3.0 kg block on a table ($μ_k = 0.20$) is tied over a pulley to a 2.0 kg mass that hangs 0.70 m above the floor. The system starts from rest. Find (a) the speed when the mass lands and (b) how much farther the block slides. The table is long.`,
     g: [R`M = \b{3.0~kg}, m = \b{2.0~kg}`, R`μ_k = \b{0.20}`, R`h = \b{0.70~m}`, G], f: [R`#(a) $v$ when the mass lands`, R`#(b) the extra distance $d$`],
@@ -202,7 +202,7 @@
   T("2-7", "Pulled up a rough ramp at a steady speed", R`A ramp, a hanging mass and the words "constant velocity".`, [R`Constant velocity means the net force is zero.`, R`Friction points down the ramp, against the motion.`, R`$Mg = mg \sinθ + μ_kmg \cosθ$. The $g$ cancels.`], {
     q: R`A 5.0 kg block moves up a 30° ramp at a steady speed, pulled by a string over a pulley to a hanging mass M. $μ_k = 0.20$. Find M.`,
     g: [R`m = \b{5.0~kg}`, R`θ = \b{30°}`, R`μ_k = \b{0.20}`, G], f: [R`#the hanging mass $M$`],
-    fbd: () => fbd("the block", [["F_g = 50 N", -90, 50, down], ["F_N = 43 N", 120, 43.3, norm], ["F_T = 34 N", 30, 33.7, pull], ["F_f = 8.7 N", 210, 8.7, fric]], { ramp: 30, w: 370 }),
+    fbd: () => fbd("the block", [["F_g = 50 N", -90, 50, down], ["F_N = 43 N", 120, 43.3, norm], ["F_T = 34 N", 30, 33.7, pull], ["F_f = 8.7 N", 210, 8.7, fric, { dx: -22, dy: 13 }]], { ramp: 30, w: 370, len: 110 }),
     s: [["Balance along the ramp", R`\p{Mg = mg \sinθ + μ_kmg \cosθ}`, R`\p{M = m(\sinθ + μ_k \cosθ)}`], ["Put the numbers in", R`\r{M} = (\b{5.0~kg})[\sin\b{30°} + (\b{0.20}) \cos\b{30°}] = 3.4~kg`]],
     a: R`$M = 3.4~kg$`, w: R`The tension equals Mg here only because nothing accelerates. If the block sped up, the tension would be less than Mg.` });
 
@@ -225,7 +225,7 @@
     q: R`A puck on a frictionless table circles clockwise, seen from above, on a string of length 0.50 m at 2.0 m/s. The string breaks when the puck is at the far right of the circle. (a) Which way does it go? (b) How far from the center is it after 0.60 s?`,
     scene: () => svg(320, 236, circ(120, 100, 76, "ring") + line(120, 100, 196, 100, "ln") + circ(120, 100, 4, "dot") + circ(196, 100, 9, "obj ink") + arr(196, 100, 196, 196, "mv", "v", { lx: 212, ly: 180 }) + txt(158, 92, "0.50 m", { c: "tick" }), "Seen from above: a circle with the puck at its right edge. The velocity arrow points straight down the page, along the tangent."),
     g: [R`r = \b{0.50~m}`, R`v = \b{2.0~m/s}`, R`t = \b{0.60~s}`], f: [R`#(a) the direction  (b) the distance from the center`],
-    fbd: () => fbd("the puck before the break (side view, center is to the left)", [["F_g", -90, 60, down], ["F_N", 90, 60, norm], ["F_T", 180, 70, pull]]),
+    fbd: () => fbd("the puck before the break (side view, center is to the left)", [["F_g", -90, 60, down], ["F_N", 90, 60, norm], ["F_T", 180, 48, pull]]),
     s: [["(a) Direction of the velocity", R`#Going clockwise, at the far right the puck is moving toward the bottom of the picture. It keeps that velocity in a straight line.`], ["(b) Distance along the straight line", R`\p{d = vt}`, R`d = (\b{2.0~m/s})(\b{0.60~s}) = 1.2~m`], ["Right triangle with the radius", R`\p{D = \sqrt{r^2 + d^2}}`, R`\r{D} = \sqrt{(\b{0.50~m})^2 + (1.2~m)^2} = 1.3~m`]],
     a: R`(a) Straight along the tangent, toward the bottom of the picture. (b) $1.3~m$`, w: R`It gets farther from the center because it goes straight, not because something pushes it out. No outward force belongs in the FBD.` });
   T("2-9", "At the side of a vertical circle", R`The ball is level with the center.`, [R`Weight points down, along the path. It does not help the tension turn the ball.`, R`So $F_T = mv²/r$ here.`, R`The net force still has two parts at a right angle.`], {
@@ -242,7 +242,7 @@
   T("2-9", "Same slope, different normal force", R`Sliding down an incline compared with circling on a banked curve or inside a cone.`, [R`Ask which way the acceleration points.`, R`Sliding down: no acceleration into the ramp, so $F_N = mg \cosθ$.`, R`Circling level: no vertical acceleration, so $F_N \cosθ = mg$.`], {
     q: R`A 1000 kg car is on a frictionless surface tilted at 20°. Find the normal force (a) when it slides straight down and (b) when it drives around a level circle on the same bank.`,
     g: [R`m = \b{1000~kg}`, R`θ = \b{20°}`, G], f: [R`#$F_N$ in each case`],
-    fbd: () => fbd("the car, sliding or circling", [["F_g", -90, 100, down], ["F_N", 110, 100, norm]], { ramp: 20, cap: "The same two forces in both cases. Only the size of F_N differs" }),
+    fbd: () => fbd("the car, sliding or circling", [["F_g", -90, 100, down], ["F_N", 110, 100, norm]], { ramp: 20, cap: "The same two forces in both cases. Only the size of the normal force differs" }),
     s: [["(a) Sliding: balance at a right angle to the ramp", R`\p{F_N = mg \cosθ}`, R`\r{F_N} = (\b{1000~kg})(\b{10~m/s²}) \cos\b{20°} = 9400~N`], ["(b) Circling: balance vertically", R`\p{F_N = \frac{mg}{\cosθ}}`, R`\r{F_N} = \frac{(\b{1000~kg})(\b{10~m/s²})}{\cos\b{20°}} = 10,600~N`]],
     a: R`(a) $9400~N$. (b) $10,600~N$`, w: R`Do not memorize $mg \cosθ$. Choose the direction with no acceleration and balance forces there. In one case that is at a right angle to the ramp, and in the other it is vertical.` });
 
@@ -266,7 +266,7 @@
     s: [["Change in kinetic energy", R`ΔK = ½(\b{0.30~kg})(\b{3.0~m/s})^2 − 0 = 1.35~J`], ["Net work", R`\p{(F_T − mg)d = ΔK}`, R`F_T − 3.0~N = \frac{1.35~J}{\b{2.0~m}} = 0.675~N`], ["Tension", R`\r{F_T} = 3.0~N + 0.675~N = 3.7~N`]],
     a: R`$F_T = 3.7~N$`, w: R`The tension does +7.35 J and gravity does −6.0 J. The 1.35 J left over is the kinetic energy.` });
   T("3-2", "Static friction that does work", R`A box rides on a truck that speeds up and does not slip.`, [R`Friction is the only horizontal force on the box, and it points forward.`, R`$F_f = ma$. Then $W = F_fd$, positive.`, R`Normal force and weight do no work on a level road.`], {
-    q: R`A 50 kg crate sits on a truck bed and does not slip while the truck speeds up at 1.2 m/s² over 100 m. Find the work done on the crate by (a) friction, (b) the normal force and (c) gravity.`,
+    q: R`A 50 kg crate sits on a truck bed and does not slip while the truck speeds up at 1.2 m/s² over 100 m of level road. Find the work done on the crate by (a) friction, (b) the normal force and (c) gravity.`,
     g: [R`m = \b{50~kg}`, R`a = \b{1.2~m/s²}`, R`d = \b{100~m}`], f: [R`#the work done by each force`],
     fbd: () => fbd("the crate (the truck speeds up to the right)", [["F_g = 500 N", -90, 500, down], ["F_N = 500 N", 90, 500, norm], ["F_f = 60 N", 0, 60, fric, { dx: 26 }]]),
     s: [["(a) Friction gives the crate its acceleration", R`\p{F_f = ma}`, R`F_f = (\b{50~kg})(\b{1.2~m/s²}) = 60~N`, R`\p{W = F_fd}`, R`\r{W_f} = (60~N)(\b{100~m}) = 6000~J`], ["(b) and (c) At a right angle to the motion", R`#The normal force and the weight are vertical, and the motion is level. Each does 0 J.`]],
@@ -285,7 +285,7 @@
 
   /* ===== 3.3 ===== */
   T("3-3", "Half the stretch: force, energy and speed", R`"At x = A/2" on a spring.`, [R`Force goes with $x$: half the stretch, half the force.`, R`Energy goes with $x²$: half the stretch, a quarter of the energy.`, R`The rest is kinetic energy.`], {
-    q: R`A block on a frictionless floor is pulled 0.20 m from rest position by a spring with k = 400 N/m, then released. At a stretch of 0.10 m, find (a) the force, (b) the spring energy and (c) the kinetic energy.`,
+    q: R`A block on a frictionless floor is attached to a spring with k = 400 N/m. You pull it 0.20 m from the rest position and release it from rest. At a stretch of 0.10 m, find (a) the force, (b) the spring energy and (c) the kinetic energy.`,
     g: [R`k = \b{400~N/m}`, R`A = \b{0.20~m}`, R`x = \b{0.10~m}`], f: [R`#(a) $F_s$  (b) $U_s$  (c) $K$ at $x = A/2$`],
     fbd: () => fbd("the block (rest position is to the left)", [["F_g", -90, 50, down], ["F_N", 90, 50, norm], ["F_s = 40 N", 180, 60, pull]]),
     s: [["(a) Force", R`\p{F_s = kx}`, R`\r{F_s} = (\b{400~N/m})(\b{0.10~m}) = 40~N`], ["Total energy at release", R`\p{U_s = ½kx^2}`, R`E = ½(\b{400~N/m})(\b{0.20~m})^2 = 8.0~J`], ["(b) Spring energy now", R`\r{U_s} = ½(\b{400~N/m})(\b{0.10~m})^2 = 2.0~J`], ["(c) The rest", R`\p{K = E − U_s}`, R`\r{K} = 8.0~J − 2.0~J = 6.0~J`]],
@@ -313,7 +313,7 @@
     g: [R`m_1 = \b{1.0~kg}, m_2 = \b{4.0~kg}, m_3 = \b{3.0~kg}`, R`F_f = \b{8.0~N}`, R`d = \b{0.50~m}`, G], f: [R`#the speed $v$`],
     fbd: () => fbd("the block on the table", [["F_g = 40 N", -90, 40, down], ["F_N = 40 N", 90, 40, norm], ["F_{T3} = 25.5 N", 0, 25.5, pull], ["F_{T1} = 11.5 N", 180, 11.5, pull, { dy: -10, lx: -4, ly: -2, a: "end" }], ["F_f = 8 N", 180, 8, fric, { dy: 12, lx: -4, ly: 12, a: "end" }]], { w: 420 }),
     s: [["Energy equation", R`\p{m_3gd = m_1gd + F_fd + ½(m_1 + m_2 + m_3)v^2}`], ["Each amount", R`m_3gd = (\b{3.0~kg})(\b{10~m/s²})(\b{0.50~m}) = 15~J`, R`m_1gd = (\b{1.0~kg})(\b{10~m/s²})(\b{0.50~m}) = 5.0~J`, R`F_fd = (\b{8.0~N})(\b{0.50~m}) = 4.0~J`], ["What is left is kinetic energy", R`K = 15~J − 5.0~J − 4.0~J = 6.0~J`, R`\p{v = \sqrt{\frac{2K}{m_{\t{total}}}}}`, R`\r{v} = \sqrt{\frac{2(6.0~J)}{8.0~kg}} = 1.2~m/s`]],
-    a: R`$v = 1.2~m/s$`, w: R`The tensions never appear, because they are inside the system. With forces you would need three FBDs.` });
+    a: R`$v = 1.2~m/s$`, w: R`The tensions never appear, because they are inside the system. You could also use forces on the whole system: $a = (30 − 10 − 8.0)/8.0 = 1.5~m/s²$, then $v² = 2ad$ gives the same 1.2 m/s.` });
   T("3-4", "Spring shot up a ramp", R`A compressed spring launches a block up an incline.`, [R`Start: only $U_s$. Highest point: only $U_g$.`, R`Find the height. Then the distance along the ramp is $h/\sinθ$.`], {
     q: R`A spring with k = 800 N/m is compressed 0.10 m at the bottom of a frictionless 30° ramp. It launches a 0.50 kg block. How far along the ramp, from the release point, does the block go before it stops?`,
     g: [R`k = \b{800~N/m}, x = \b{0.10~m}`, R`m = \b{0.50~kg}`, R`θ = \b{30°}`, G], f: [R`#the distance $d$ along the ramp`],
@@ -340,16 +340,16 @@
     s: [["Energy for the swing", R`\p{v = \sqrt{2gh}}`, R`v = \sqrt{2(\b{10~m/s²})(\b{1.25~m})} = 5.0~m/s`], ["Time to fall", R`\p{t = \sqrt{\frac{2y}{g}}}`, R`t = \sqrt{\frac{2(\b{3.2~m})}{\b{10~m/s²}}} = 0.80~s`], ["Sideways distance", R`\p{Δx = vt}`, R`\r{Δx} = (5.0~m/s)(0.80~s) = 4.0~m`]],
     a: R`$Δx = 4.0~m$`, w: R`Put the two formulas together and $Δx = 2\sqrt{hy}$. There is no m and no g, so the answer would be the same for anyone, even on the Moon.` });
   T("3-4", "Find k by launching different masses", R`Heights for several masses from the same spring. "What should you plot?"`, [R`$½kx² = mgh$, so $h = \frac{kx²}{2g} · \frac{1}{m}$.`, R`Plot $h$ against $1/m$. The slope is $kx²/2g$.`], {
-    q: R`A spring compressed 0.050 m shoots masses straight up. The graph of height against 1/m is a line through (5.0 1/kg, 0.20 m) and (20 1/kg, 0.80 m). Find k.`,
-    g: [R`x = \b{0.050~m}`, R`(\b{5.0~1/kg}, \b{0.20~m})\t{ and }(\b{20~1/kg}, \b{0.80~m})`, G], f: [R`#the spring constant $k$`],
-    s: [["Match the line to the formula", R`\p{h = \frac{kx^2}{2g}(\frac{1}{m})}\t{, so the slope is }\p{\frac{kx^2}{2g}}`], ["Slope", R`\t{slope} = \frac{\b{0.80~m} − \b{0.20~m}}{\b{20~1/kg} − \b{5.0~1/kg}} = 0.040~kg·m`], ["Solve for k", R`\p{k = \frac{2g(\t{slope})}{x^2}}`, R`\r{k} = \frac{2(\b{10~m/s²})(0.040~kg·m)}{(\b{0.050~m})^2} = 320~N/m`]],
+    q: R`A spring compressed 0.050 m shoots masses straight up. The graph of height against 1/m is a line through (5.0 kg⁻¹, 0.20 m) and (20 kg⁻¹, 0.80 m). Find k.`,
+    g: [R`x = \b{0.050~m}`, R`(\b{5.0~kg⁻¹}, \b{0.20~m})\t{ and }(\b{20~kg⁻¹}, \b{0.80~m})`, G], f: [R`#the spring constant $k$`],
+    s: [["Match the line to the formula", R`\p{h = \frac{kx^2}{2g}(\frac{1}{m})}\t{, so the slope is }\p{\frac{kx^2}{2g}}`], ["Slope", R`\t{slope} = \frac{\b{0.80~m} − \b{0.20~m}}{\b{20~kg⁻¹} − \b{5.0~kg⁻¹}} = 0.040~kg·m`], ["Solve for k", R`\p{k = \frac{2g(\t{slope})}{x^2}}`, R`\r{k} = \frac{2(\b{10~m/s²})(0.040~kg·m)}{(\b{0.050~m})^2} = 320~N/m`]],
     a: R`$k = 320~N/m$`, w: R`Centimeters are the trap here. Leaving x as 5.0 cm makes k wrong by a factor of 10,000, because x is squared.` });
   T("3-4", "Compare the measured slope with the ideal one", R`A ramp lab with v² against h. "What fraction of the energy was lost?"`, [R`With no losses, $v² = 2gh$, so the ideal slope is $2g = 20~m/s²$.`, R`Measured slope ÷ ideal slope = the fraction of energy kept.`], {
     q: R`A cart is released from different heights on a track. The best-fit line of v² against h has a slope of 16 m/s². (a) What slope would an ideal track give? (b) What percent of the energy is lost?`,
     g: [R`\t{measured slope} = \b{16~m/s²}`, G], f: [R`#(a) the ideal slope  (b) the percent lost`],
     fbd: () => fbd("the cart on the track", [["F_g", -90, 100, down], ["F_N", 110, 94, norm], ["F_f", 20, 26, fric]], { ramp: 20, cap: "Rolling down to the left. Friction and drag point up the track" }),
     s: [["(a) Ideal", R`\p{mgh = ½mv^2}\t{, so }\p{v^2 = 2gh}`, R`\r{\t{slope}} = 2(\b{10~m/s²}) = 20~m/s²`], ["(b) Compare", R`\t{fraction kept} = \frac{\b{16~m/s²}}{20~m/s²} = 0.80`, R`\r{\t{fraction lost}} = 1 − 0.80 = 0.20`]],
-    a: R`(a) $20~m/s²$. (b) 20 percent becomes thermal energy`, w: R`A measured slope below the ideal one means K at the bottom is less than mgh. A slope above it would mean extra energy came in, such as a push at the start.` });
+    a: R`(a) $20~m/s²$. (b) 20 percent becomes thermal energy`, w: R`A measured slope below the ideal one means K at the bottom is less than mgh. A slope above it would point to a measuring error, or to extra energy that grows with the height. The same push at every start would only move the line up, because $v² = v_0² + 2gh$. The slope would not change.` });
 
   /* ===== 3.5 ===== */
   T("3-5", "Efficiency of a motor", R`"Input power", "uses", "percent efficient".`, [R`Useful output power: what the load gains per second.`, R`Efficiency = output ÷ input. It is always less than 1.`], {
@@ -378,7 +378,7 @@
   T("3-5", "Car engine with air resistance", R`A car speeds up steadily while drag pushes back.`, [R`The engine force must beat the drag and also give $ma$.`, R`Average power = (ΔK + energy lost to drag) ÷ time.`, R`Power at the end = engine force × final speed.`], {
     q: R`A 1000 kg car goes from rest to 20 m/s in 8.0 s at constant acceleration. Air resistance is a steady 400 N. Find the engine's (a) average power and (b) power at 8.0 s.`,
     g: [R`m = \b{1000~kg}`, R`v = \b{20~m/s}, t = \b{8.0~s}`, R`F_{drag} = \b{400~N}`], f: [R`#(a) $P_{avg}$  (b) $P$ at 8.0 s`],
-    fbd: () => fbd("the car", [["F_g", -90, 3400, down], ["F_N", 90, 3400, norm], ["F = 2900 N", 0, 2900, pull], ["400 N drag", 180, 400, fric, { dx: -26 }]], { w: 380 }),
+    fbd: () => fbd("the car", [["F_g = 10,000 N", -90, 10000, down], ["F_N = 10,000 N", 90, 10000, norm], ["F = 2900 N", 0, 2900, pull, { dx: 26 }], ["400 N drag", 180, 400, fric, { dx: -26 }]], { w: 380, min: 8 }),
     s: [["Acceleration and distance", R`a = \frac{\b{20~m/s}}{\b{8.0~s}} = 2.5~m/s²`, R`d = ½(\b{20~m/s})(\b{8.0~s}) = 80~m`], ["(a) Energy the engine supplies", R`K = ½(\b{1000~kg})(\b{20~m/s})^2 = 200,000~J`, R`E_{drag} = (\b{400~N})(80~m) = 32,000~J`, R`\r{P_{avg}} = \frac{200,000~J + 32,000~J}{\b{8.0~s}} = 29,000~W`], ["(b) Engine force times speed", R`\p{F = ma + F_{drag}}`, R`F = (\b{1000~kg})(2.5~m/s²) + \b{400~N} = 2900~N`, R`\r{P} = (2900~N)(\b{20~m/s}) = 58,000~W`]],
     a: R`(a) $29,000~W$, about 39 hp. (b) $58,000~W$, about 78 hp`, w: R`1 hp is 746 W. The force is constant here, so the power grows with the speed, and the final power is twice the average.` });
 })();

@@ -32,7 +32,7 @@
     analogy: R`**A mouse scroll wheel.** "3 clicks" is a scalar. "3 clicks up" is a vector. If you scroll 3 up and then 3 down, your finger did 6 clicks of work but the page ends exactly where it started. Distance counts all 6 clicks. Displacement counts zero.`,
     formulas: [
       { f: R`R = A + B`, m: R`The resultant $R$ is the vectors $A$ and $B$ added together with their signs.`, w: R`Any time two or more vectors point along the same line.` },
-      { f: R`|A| = \t{size of }A`, m: R`The bars mean "magnitude": drop the sign and keep the size.`, w: R`When a question asks "how fast", "how far" or "how strong" without asking for a direction.` }
+      { f: R`|A| = \t{size of }A`, m: R`The bars mean "magnitude": drop the sign and keep the size.`, w: R`When a question asks "how fast", "how strong" or "how far from the start" without asking for a direction.` }
     ],
     mistakes: [
       { x: R`Reading −8 m/s as slower than +3 m/s.`, ok: R`Compare magnitudes to compare speeds: 8 is more than 3. The minus sign only says which way.` },
@@ -339,7 +339,7 @@
         [0, 1, 2, 3].forEach(t => {
           const x = X(15 * t), y = Y(20 * t - 5 * t * t), vy = 20 - 10 * t;
           s += arr(x, y, x + 45, y, "mv");
-          if (vy) s += arr(x, y, x, y - vy * 2.4, "mv");
+          if (vy) s += arr(x, y, x, y - vy * 3, "mv");
         });
         s += txt(X(30) + 22, Y(20) - 14, "top: v_y = 0, but v_x is unchanged", { b: true });
         s += txt(X(0) + 50, Y(0) - 4, "v_x", { a: "start", b: true }) + txt(X(0) - 8, Y(0) - 36, "v_y", { a: "end", b: true });
@@ -358,7 +358,7 @@
       R`[o:Time is the bridge.] Usually you find $t$ from the vertical motion and then use it in the horizontal motion.`,
       R`"Thrown horizontally" means $v_{0y} = 0$. It then falls exactly like a dropped ball.`,
       R`At the very top, $v_y = 0$ but $v_x$ is still there, and the acceleration is still 10 m/s² down.`,
-      R`When it lands at the launch height, the range is largest at 45°. Angles that add to 90° (such as 30° and 60°) land in the same place, but the steeper one stays up longer.`,
+      R`For the same launch speed, landing at the launch height, the range is largest at 45°. Angles that add to 90° (such as 30° and 60°) land in the same place, but the steeper one stays up longer.`,
       R`To get the full velocity at any moment, combine the components with the Pythagorean theorem.`
     ],
     analogy: R`**Two threads in one program.** One thread updates $x$ and the other updates $y$. Neither one reads the other's variables, but they share the same clock, and both end when the ball hits the ground. In real life, flick one coin off a table while another drops straight down from the edge. You hear a single click, because both had the same vertical motion.`,

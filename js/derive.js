@@ -17,10 +17,10 @@
     R`v = \frac{2v_1v_2}{v_1 + v_2}`, R`It is always less than the ordinary average of the two speeds, because you spend more time going slowly.`);
 
   /* ===== 1.3 ===== */
-  d("1-3", "v", "First equation: velocity after a time", R`The definition of acceleration, starting the clock at 0.`, [
+  d("1-3", "v", "First equation: velocity after a time", R`The definition of acceleration, starting the clock at 0. The acceleration is constant.`, [
     ["Write the definition.", R`a = \frac{v − v_0}{t}`], [R`Multiply both sides by $t$, then add $v_0$.`, R`at = v − v_0`]],
     R`v = v_0 + at`, R`It is the equation of a straight line on a velocity graph. The slope is $a$ and the starting height is $v_0$.`);
-  d("1-3", "half", "Displacement from the average velocity", R`Displacement is the area under the velocity graph.`, [
+  d("1-3", "half", "Displacement from the average velocity", R`Displacement is the area under the velocity graph. The acceleration is constant, so the graph is a straight line.`, [
     ["Under a sloped line the area is a trapezoid: average height times width.", R`Δx = \frac{v_0 + v}{2} t`]],
     R`Δx = \frac{1}{2}(v_0 + v)t`, R`Use it when the acceleration is not given and not wanted.`);
   d("1-3", "x", "Second equation: position after a time", R`Displacement from the average velocity, and $v = v_0 + at$.`, [
@@ -40,7 +40,7 @@
     R`H = \frac{v_0^2}{2g}, t_{total} = \frac{2v_0}{g}, v = −v_0`, R`Time up equals time down, and it comes back at the same speed it left with. [o:At the top the velocity is zero but the acceleration is still $g$ down.]`);
   d("1-3", "stop", "Stopping distance", R`An object at $v_0$ slows steadily to rest. The size of the acceleration is $a$.`, [
     [R`Use the equation without time, with $v = 0$.`, R`0 = v_0^2 − 2aΔx`], [R`Solve for $Δx$.`]],
-    R`Δx = \frac{v_0^2}{2a}`, R`Twice the speed needs 4 times the distance.`);
+    R`Δx = \frac{v_0^2}{2a}`, R`With the same braking, twice the speed needs 4 times the distance.`);
   d("1-3", "odd", "Distances in equal time steps go 1 : 3 : 5", R`An object starts from rest with constant $a$. Each time step lasts $T$.`, [
     [R`Find the position after 1, 2 and 3 steps.`, R`x_1 = \frac{1}{2}aT^2`, R`x_2 = \frac{1}{2}a(2T)^2 = 4x_1`, R`x_3 = \frac{1}{2}a(3T)^2 = 9x_1`], ["Subtract to get the distance covered in each step.", R`x_1 = x_1`, R`x_2 − x_1 = 3x_1`, R`x_3 − x_2 = 5x_1`]],
     R`1 : 3 : 5 : 7 …`, R`This is why the gaps in a strobe photograph of a falling ball keep growing by the same amount.`);
@@ -136,7 +136,7 @@
   d("2-5", "atwood", "Atwood machine", R`Masses $m_1$ and $m_2$ hang over an ideal pulley, with $m_2 > m_1$. One rope means one acceleration $a$ and one tension $F_T$.`, [
     [R`The light one goes up.`, R`F_T − m_1g = m_1a`], ["The heavy one goes down.", R`m_2g − F_T = m_2a`], ["Add the equations. The tension cancels.", R`m_2g − m_1g = (m_1 + m_2)a`], [R`Solve for $a$, then put it into the first equation.`, R`F_T = m_1(g + a) = m_1g\frac{(m_1 + m_2) + (m_2 − m_1)}{m_1 + m_2}`]],
     R`a = \frac{(m_2 − m_1)g}{m_1 + m_2}, F_T = \frac{2m_1m_2g}{m_1 + m_2}`, R`If the masses are equal, $a = 0$ and the tension is $mg$. The tension is always between the two weights.`);
-  d("2-5", "table", "Block on a table with a hanging block", R`$m_1$ on the table, $m_2$ hanging. Include friction $μ_k$ now, and set it to 0 for a smooth table.`, [
+  d("2-5", "table", "Block on a table with a hanging block", R`$m_1$ slides on the table, $m_2$ hangs and moves down. Include friction $μ_k$ now, and set it to 0 for a smooth table.`, [
     ["Block on the table.", R`F_T − μ_km_1g = m_1a`], ["Hanging block, with down positive.", R`m_2g − F_T = m_2a`], ["Add them.", R`m_2g − μ_km_1g = (m_1 + m_2)a`], ["Put the acceleration into the hanging block's equation.", R`F_T = m_2(g − a) = \frac{m_1m_2g(1 + μ_k)}{m_1 + m_2}`]],
     R`a = \frac{m_2g − μ_km_1g}{m_1 + m_2}, F_T = \frac{m_1m_2g(1 + μ_k)}{m_1 + m_2}`, R`The tension is less than $m_2g$ whenever the hanging block speeds up downward.`);
   d("2-5", "ramphang", "Block on a ramp tied to a hanging block", R`$m_1$ on a ramp at $θ$, $m_2$ hanging, with $m_2$ moving down.`, [
@@ -144,7 +144,7 @@
     R`a = \frac{m_2g − m_1g \sinθ − μ_km_1g \cosθ}{m_1 + m_2}`, R`Compare $m_2$ with $m_1 \sinθ$ first to see which way it wants to go. [o:If it moves the other way, friction flips too.]`);
   d("2-5", "tworamps", "Two blocks on two ramps", R`Frictionless ramps at $θ_1$ and $θ_2$, one rope over the top, with $m_2$ sliding down.`, [
     ["Write one equation for each block along its own ramp.", R`F_T − m_1g \sinθ_1 = m_1a`, R`m_2g \sinθ_2 − F_T = m_2a`], ["Add them."]],
-    R`a = \frac{m_2g \sinθ_2 − m_1g \sinθ_1}{m_1 + m_2}`, R`This one formula holds all the others. Set both angles to 90° for an Atwood machine. Set $θ_1 = 0$ and $θ_2 = 90°$ for the table and hanging block.`);
+    R`a = \frac{m_2g \sinθ_2 − m_1g \sinθ_1}{m_1 + m_2}`, R`This one formula covers the other frictionless setups with two blocks on one rope. Set both angles to 90° for an Atwood machine. Set $θ_1 = 0$ and $θ_2 = 90°$ for the table and hanging block.`);
 
   /* ===== 2.6 ===== */
   d("2-6", "g", "Gravitational field strength", R`Newton's law of gravitation, for a mass $m$ at distance $r$ from the center of a planet of mass $M$.`, [
@@ -172,16 +172,16 @@
     R`μ_s = \tanθ_{max}`, R`[o:The mass cancels], so a full box and an empty one slip at the same angle. This is the easiest way to measure $μ_s$.`);
   d("2-7", "const", "Sliding down at constant velocity", R`A block sliding down a ramp at a steady speed, so $a = 0$.`, [
     ["Kinetic friction balances the pull along the ramp.", R`mg \sinθ = μ_kmg \cosθ`]],
-    R`μ_k = \tanθ`, R`Same shape as the slip angle, but for the kinetic coefficient, so the angle is smaller.`);
+    R`μ_k = \tanθ`, R`Same shape as the slip angle, but for the kinetic coefficient. $μ_k$ is usually less than $μ_s$, so this angle is usually smaller.`);
   d("2-7", "down", "Acceleration sliding down with friction", R`A block sliding down. Friction points up the ramp.`, [
     ["Newton's second law along the ramp.", R`mg \sinθ − μ_kmg \cosθ = ma`], [R`Divide by $m$.`]],
     R`a = g(\sinθ − μ_k \cosθ)`, R`If the bracket is negative, a moving block slows down.`);
   d("2-7", "rampup", "Acceleration sliding up with friction", R`A block sent up the ramp. Now friction points down the ramp, the same way as gravity's pull.`, [
     ["Both point down the ramp, so they add.", R`mg \sinθ + μ_kmg \cosθ = ma`]],
-    R`a = g(\sinθ + μ_k \cosθ)\t{, down the ramp}`, R`It slows down faster on the way up than it speeds up on the way back, so the trip up takes less time.`);
+    R`a = g(\sinθ + μ_k \cosθ)\t{, down the ramp}`, R`It slows down faster on the way up than it speeds up on the way back, so if it slides back, the trip up takes less time.`);
   d("2-7", "skid", "Sliding to a stop on a level floor", R`A block moving at $v_0$ with only kinetic friction along the floor.`, [
     ["Find the acceleration.", R`μ_kmg = ma`, R`a = μ_kg`], ["Use the stopping distance.", R`Δx = \frac{v_0^2}{2a}`]],
-    R`Δx = \frac{v_0^2}{2μ_kg}`, R`The mass cancels. A loaded truck and an empty one skid the same distance on the same tires.`);
+    R`Δx = \frac{v_0^2}{2μ_kg}`, R`The mass cancels. From the same speed, a loaded truck and an empty one skid the same distance if $μ_k$ is the same.`);
   d("2-7", "pull", "Angled pull on a rough floor", R`A force $F$ at $θ$ above the horizontal pulls a sliding box.`, [
     ["Vertical balance gives the normal force.", R`F_N = mg − F \sinθ`], ["Horizontal.", R`F \cosθ − μ_k(mg − F \sinθ) = ma`]],
     R`a = \frac{F \cosθ − μ_k(mg − F \sinθ)}{m}`, R`For a push that points down at $θ$, change $−F \sinθ$ to $+F \sinθ$.`);
@@ -217,11 +217,11 @@
   d("2-9", "top", "Slowest speed at the top of a vertical circle", R`At the top, gravity and tension (or the track's push) both point down, toward the center.`, [
     ["Newton's second law toward the center.", R`F_T + mg = \frac{mv^2}{r}`], ["Going slower needs less total force, so the tension shrinks. The slowest speed is when it reaches zero.", R`mg = \frac{mv_{min}^2}{r}`]], R`F_{T,top} = \frac{mv^2}{r} − mg, v_{min} = \sqrt{gr}`, R`At this speed gravity alone turns the ball. Slower than this and the string goes slack.`);
   d("2-9", "bot", "Tension at the bottom, and the 6mg rule", R`At the bottom, tension points up toward the center and gravity points away.`, [
-    ["Newton's second law toward the center.", R`F_{T,bot} = \frac{mv_{bot}^2}{r} + mg`], ["Subtract the tension at the top.", R`F_{T,bot} − F_{T,top} = \frac{m(v_{bot}^2 − v_{top}^2)}{r} + 2mg`], [R`Energy conservation over the height $2r$ (topic 3.4).`, R`v_{bot}^2 − v_{top}^2 = 4gr`]], R`F_{T,bot} − F_{T,top} = 6mg`, R`The difference is always 6 times the weight, at any speed, for a ball swinging freely.`);
+    ["Newton's second law toward the center.", R`F_{T,bot} = \frac{mv_{bot}^2}{r} + mg`], ["Subtract the tension at the top.", R`F_{T,bot} − F_{T,top} = \frac{m(v_{bot}^2 − v_{top}^2)}{r} + 2mg`], [R`Energy conservation over the height $2r$ (topic 3.4).`, R`v_{bot}^2 − v_{top}^2 = 4gr`]], R`F_{T,bot} − F_{T,top} = 6mg`, R`The difference is 6 times the weight at any speed, as long as the ball swings freely and goes fast enough to keep the string tight all the way around.`);
   d("2-9", "hill", "Normal force over a hill and through a dip", R`A car on a round hill or dip of radius $r$.`, [
     ["Top of a hill: the center is below, so down is positive.", R`mg − F_N = \frac{mv^2}{r}`, R`F_N = mg − \frac{mv^2}{r}`], ["Bottom of a dip: the center is above, so up is positive.", R`F_N − mg = \frac{mv^2}{r}`, R`F_N = mg + \frac{mv^2}{r}`], [R`The car leaves the hill when $F_N = 0$.`, R`mg = \frac{mv^2}{r}`]], R`F_{N,hill} = mg − \frac{mv^2}{r}, F_{N,dip} = mg + \frac{mv^2}{r}, v_{lift} = \sqrt{gr}`, R`You feel light over a hill and heavy in a dip.`);
   d("2-9", "rotor", "Riders stuck to a spinning wall", R`A round room of radius $r$ spins and the floor drops away. The wall pushes in on the rider and friction holds the rider up.`, [
-    ["The wall's push turns the rider.", R`F_N = \frac{mv^2}{r}`], ["Friction holds the weight. At the slowest speed it is at its maximum.", R`μ_s\frac{mv^2}{r} = mg`]], R`v_{min} = \sqrt{\frac{gr}{μ_s}}`, R`The mass cancels, so everyone sticks at the same speed.`);
+    ["The wall's push turns the rider.", R`F_N = \frac{mv^2}{r}`], ["Friction holds the weight. At the slowest speed it is at its maximum.", R`μ_s\frac{mv^2}{r} = mg`]], R`v_{min} = \sqrt{\frac{gr}{μ_s}}`, R`The mass cancels, so heavy and light riders with the same $μ_s$ stick at the same speed.`);
   d("2-9", "total", "Total acceleration when the speed is also changing", R`$a_c$ points to the center. The tangential acceleration $a_t = Δv/Δt$ points along the path.`, [
     ["They are perpendicular, so use the Pythagorean theorem.", R`a^2 = a_c^2 + a_t^2`]], R`a = \sqrt{(\frac{v^2}{r})^2 + a_t^2}`, R`$a_t$ changes the speed and $a_c$ changes the direction.`);
   d("2-9", "orbit", "Orbital speed", R`Gravity is the only force on a satellite in a circular orbit.`, [
@@ -234,8 +234,8 @@
     ["Put the factors in and pull them out.", R`K_2 = \frac{1}{2}(am)(bv)^2 = ab^2 \frac{1}{2}mv^2`]], R`K_2 = ab^2K_1`, R`Doubling the speed gives 4 times the energy. Doubling the mass gives only 2 times.`);
   d("3-2", "we", "Work-energy theorem", R`A constant net force along the motion, Newton's second law, and $v^2 = v_0^2 + 2aΔx$.`, [
     ["Solve the motion equation for the acceleration.", R`a = \frac{v^2 − v_0^2}{2Δx}`], [R`Put it into $F_{net} = ma$.`, R`F_{net} = m\frac{v^2 − v_0^2}{2Δx}`], [R`Multiply both sides by $Δx$.`, R`F_{net}Δx = \frac{1}{2}mv^2 − \frac{1}{2}mv_0^2`]], R`W_{net} = ΔK`, R`This is where the $\frac{1}{2}mv^2$ comes from. The theorem is also true when the force changes.`);
-  d("3-2", "cos", "Work by a force at an angle", R`A force $F$ at angle $θ$ to the displacement $d$.`, [
-    ["Split the force. The part perpendicular to the motion does no work.", R`F_∥ = F \cosθ`]], R`W = Fd \cosθ`, R`At 0° the work is $+Fd$, at 90° it is 0, and at 180° it is $−Fd$. That is why friction does negative work and the normal force on a level floor does none.`);
+  d("3-2", "cos", "Work by a force at an angle", R`A constant force $F$ at angle $θ$ to the displacement $d$.`, [
+    ["Split the force. The part perpendicular to the motion does no work.", R`F_∥ = F \cosθ`]], R`W = Fd \cosθ`, R`At 0° the work is $+Fd$, at 90° it is 0, and at 180° it is $−Fd$. That is why friction on a block sliding across a floor does negative work and the normal force on a level floor does none.`);
   d("3-2", "grav", "Work by gravity depends only on height", R`A block slides a distance $d$ down a ramp at angle $θ$, dropping a height $h$.`, [
     ["The part of the weight along the ramp.", R`W_g = (mg \sinθ)d`], ["Trigonometry on the ramp.", R`h = d \sinθ`]], R`W_g = mgh`, R`The angle disappeared. Steep or shallow, or a curved track, the work is the same. That is what makes gravity a conservative force.`);
   d("3-2", "skidenergy", "Stopping distance from energy", R`A block at $v_0$ slides to rest on a level floor.`, [
@@ -258,10 +258,10 @@
     [R`At angle $θ$ the bob is a distance $L \cosθ$ below the pivot. At the bottom it is $L$ below.`, R`h = L − L \cosθ`], ["Use the speed from a drop."]], R`v = \sqrt{2gL(1 − \cosθ)}`, R`Tension does no work, because it is always perpendicular to the motion.`);
   d("3-4", "threemg", "Tension at the bottom of a swing from level", R`A pendulum released from horizontal, so $θ = 90°$.`, [
     ["Speed at the bottom.", R`v^2 = 2gL`], ["Forces at the bottom.", R`F_T − mg = \frac{mv^2}{L} = 2mg`]], R`F_T = 3mg`, R`The length cancels. Every pendulum released from level pulls with 3 times its weight.`);
-  d("3-4", "circ", "Speed at the top and bottom of a vertical circle", R`A ball on a string or a bead on a loop, no friction. The top is $2r$ above the bottom.`, [
+  d("3-4", "circ", "Speed at the top and bottom of a vertical circle", R`A ball on a string, or a block sliding on the inside of a loop, no friction. The top is $2r$ above the bottom.`, [
     ["Energy at the bottom equals energy at the top.", R`\frac{1}{2}mv_{bot}^2 = \frac{1}{2}mv_{top}^2 + mg(2r)`], ["Cancel m and multiply by 2."]], R`v_{bot}^2 = v_{top}^2 + 4gr`, R`To just make it around, $v_{top}^2 = gr$, so $v_{bot} = \sqrt{5gr}$.`);
   d("3-4", "loop", "Lowest starting height for a loop", R`A block starts from rest at height $h$ and must stay on a loop of radius $r$.`, [
-    ["At the slowest safe speed, gravity alone turns it at the top.", R`v_{top}^2 = gr`], ["Energy from the start to the top of the loop.", R`mgh = \frac{1}{2}m(gr) + mg(2r)`], [R`Cancel $mg$.`]], R`h = \frac{5}{2}r`, R`A start at the height of the loop's top ($2r$) is not enough. It would arrive there with no speed.`);
+    ["At the slowest safe speed, gravity alone turns it at the top.", R`v_{top}^2 = gr`], ["Energy from the start to the top of the loop.", R`mgh = \frac{1}{2}m(gr) + mg(2r)`], [R`Cancel $mg$.`]], R`h = \frac{5}{2}r`, R`A start at the height of the loop's top ($2r$) is not enough. The block would need all of its energy just to reach that height, so it falls off the track before it gets to the top.`);
   d("3-4", "spr", "Launch speed from a spring", R`A block $m$ against a spring squeezed by $Δx$, on a frictionless level floor.`, [
     ["Spring energy becomes kinetic energy.", R`\frac{1}{2}k(Δx)^2 = \frac{1}{2}mv^2`], ["Cancel the halves and take the square root."]], R`v = Δx\sqrt{\frac{k}{m}}`, R`The speed grows in step with the squeeze, but the energy grows with its square.`);
   d("3-4", "sprup", "How high a spring can shoot", R`A spring squeezed by $Δx$ launches $m$ straight up. Measure $h$ from the squeezed position.`, [
@@ -273,7 +273,7 @@
   d("3-4", "off", "Ramp, then off a table", R`A block slides from rest down a frictionless ramp of height $H$ and leaves a table of height $h$ horizontally.`, [
     ["Speed at the edge.", R`v = \sqrt{2gH}`], ["Time to fall.", R`t = \sqrt{\frac{2h}{g}}`], ["Multiply.", R`Δx = \sqrt{2gH} \sqrt{\frac{2h}{g}} = \sqrt{4Hh}`]], R`Δx = 2\sqrt{Hh}`, R`Both $g$ and the mass cancel. The same setup lands in the same spot on the Moon.`);
   d("3-4", "atw", "Connected blocks by energy", R`An Atwood machine or a table and hanging block starts from rest. $m_2$ drops a distance $h$.`, [
-    ["Both blocks have the same speed. Block 1 rises (Atwood).", R`m_2gh = m_1gh + \frac{1}{2}(m_1 + m_2)v^2`], [R`For a table with friction, replace $m_1gh$ with $μ_km_1gh$.`]], R`v = \sqrt{\frac{2(m_2 − m_1)gh}{m_1 + m_2}}`, R`Tension never appears. For the whole system it does equal positive and negative work.`);
+    ["Both blocks have the same speed. Block 1 rises (Atwood).", R`m_2gh = m_1gh + \frac{1}{2}(m_1 + m_2)v^2`], [R`For a table, block 1 does not rise. Replace $m_1gh$ with the heat $μ_km_1gh$, or with 0 if there is no friction.`]], R`\t{Atwood: }v = \sqrt{\frac{2(m_2 − m_1)gh}{m_1 + m_2}}`, R`Tension never appears. For the whole system it does equal positive and negative work.`);
   d("3-4", "dome", "Where a block leaves a frictionless dome", R`A block slides from rest at the top of a dome of radius $r$. $θ$ is measured from the vertical.`, [
     [R`It has dropped $r(1 − \cosθ)$.`, R`v^2 = 2gr(1 − \cosθ)`], ["Toward the center, with the normal force just reaching zero.", R`mg \cosθ = \frac{mv^2}{r}`], ["Combine.", R`\cosθ = 2 − 2 \cosθ`]], R`\cosθ = \frac{2}{3}, θ ≈ 48°`, R`It does not depend on the mass, the radius or $g$. This is a classic mix of energy and circular motion.`, true);
 

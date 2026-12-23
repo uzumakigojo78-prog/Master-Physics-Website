@@ -120,7 +120,7 @@
 
   /* ---------- pages ---------- */
   const MISTAKES = [
-    ["Forgetting that acceleration is still zero when static friction reaches its maximum", "2-7", "At the limit the forces still balance."],
+    ["Forgetting that a box I push on a floor still has zero acceleration when static friction reaches its maximum", "2-7", "At the limit the push and friction still balance."],
     ["Not seeing that mass cancels on a ramp", "2-7", "Every term has an m, so divide it out before using numbers."],
     ["Forgetting the square root after solving for v²", "1-3", "If the unit is m²/s², the problem is not finished."],
     ["Dividing when I should multiply", "1-2", "Check the units: they show which one it is."],
@@ -196,7 +196,7 @@
   }
   function practice() {
     return `<section class="film pagehead"><div class="wrap"><h1>Practice</h1><p>Mixed multiple choice first, then four free-response questions like the ones on the exam. Your answers are saved in this browser.</p></div></section>
-      <div class="wrap"><section class="sec" id="mc"><h2>Multiple choice</h2><p>The mix leans toward friction, circular motion, gravitation and projectiles. After you answer, every option explains itself.</p>
+      <div class="wrap"><section class="sec" id="mc"><h2>Multiple choice</h2><p>The mix leans toward conservation of energy, projectiles, circular motion and friction. After you answer, every option explains itself.</p>
         <div class="filters" role="group" aria-label="Choose questions">${FILTERS.map(f => `<button type="button" class="btn" data-filter="${f[0]}" aria-pressed="${pf === f[0]}">${f[1]}</button>`).join("")}</div><div id="pq">${practiceQs()}</div></section>
       <section class="sec" id="free-response"><h2>Free response</h2><p>Write each answer on paper first, with the time shown. Then open the solution and give yourself points, the way a grader would.</p><ul class="lablist" style="margin-bottom:34px">${FRQS.map(f => `<li><a href="#${f.id}">${f.title}<span>${f.type}</span></a></li>`).join("")}</ul>${FRQS.map(frqHTML).join("")}</section></div>`;
   }

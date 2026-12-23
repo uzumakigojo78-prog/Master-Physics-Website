@@ -51,12 +51,12 @@
       const nx = nice(Math.min(0, ...xs), Math.max(0, ...xs)), nv = nice(Math.min(0, V(0), V(T)), Math.max(0, V(0), V(T))), na = { lo: -5, hi: 5, t: [-4, -2, 0, 2, 4] };
       const L = 58, w = W - L - 74, h = 104, tt = [0, 1, 2, 3, 4, 5, 6];
       /* track */
-      const px = q => 24 + (q - nx.lo) / (nx.hi - nx.lo) * (W - 48);
+      const M = Math.min(90, W * 0.2), px = q => M + (q - nx.lo) / (nx.hi - nx.lo) * (W - 2 * M);
       let o = line(16, 58, W - 16, 58, "axis");
       nx.t.forEach(q => { o += line(px(q), 53, px(q), 63, "ln") + txt(px(q), 80, n(q), { c: "tick" }); });
       for (let t = 0; t < s.t - 0.01; t += 0.5) o += circ(px(X(t)), 46, 7, "ghostball g3");
       o += circ(px(x), 46, 9, "obj ink");
-      const vs = Math.max(-90, Math.min(90, v * 6)), as = s.a * 14;
+      const vs = v * Math.min(6, (M - 10) / Math.max(Math.abs(V(0)), Math.abs(V(T)), 1)), as = s.a * Math.min(14, (M - 10) / 4);
       if (Math.abs(v) > 0.04) o += arr(px(x), 26, Math.max(10, Math.min(W - 10, px(x) + vs)), 26, "mv", "v", { lx: Math.max(14, Math.min(W - 14, px(x) + vs / 2)), ly: 18 });
       if (s.a) o += arr(px(x), 94, Math.max(10, Math.min(W - 10, px(x) + as)), 94, "ma", "a", { lx: Math.max(14, Math.min(W - 14, px(x) + as / 2)), ly: 112 });
       const track = svg(W, 118, o, `Object at ${n(x)} meters moving at ${n(v)} meters per second.`);
@@ -78,7 +78,7 @@
       [[p1, x], [p2, v], [p3, s.a]].forEach(r => { q += circ(r[0].X(s.t), r[0].Y(r[1]), 5, "dot") + txt(L + w + 10, r[0].Y(r[1]) + 5, n(r[1]), { a: "start", b: true }); });
       const graphs = svg(W, H, q, `Graphs at ${n(s.t)} seconds. Position ${n(x)} meters, velocity ${n(v)} meters per second, acceleration ${n(s.a)} meters per second squared.`);
       let note;
-      if (Math.abs(v) < 0.026) note = s.a ? R`[o:The velocity is zero right now, but the acceleration is still ` + n(s.a) + R` m/s².] The object is turning around (or just starting).` : R`At rest with no acceleration, so it stays at rest.`;
+      if (Math.abs(v) < 0.005) note = s.a ? R`[o:The velocity is zero right now, but the acceleration is still ` + n(s.a) + R` m/s².] The object is turning around (or just starting).` : R`At rest with no acceleration, so it stays at rest.`;
       else if (!s.a) note = R`No acceleration, so the velocity stays constant and the position graph is a straight line.`;
       else note = v * s.a > 0 ? R`$v$ and $a$ have the same sign, so the object is **speeding up**.` : R`$v$ and $a$ have opposite signs, so the object is **slowing down**.`;
       return {
@@ -115,12 +115,12 @@
       const p = proj(s), t = s.t === null ? 0 : Math.min(s.t, p.T);
       const kp = st.kept ? proj(st.kept) : null;
       const maxX = Math.max(10, p.R, kp ? kp.R : 0), maxY = Math.max(8, p.H, kp ? kp.H : 0), H = 330, L = 62, tw = s.h > 0 ? 16 : 0;
-      const sc = Math.min((W - L - 40) / maxX, (H - 76) / maxY), X = v => L + v * sc, Y = v => H - 40 - v * sc;
+      const sc = Math.min((W - L - 60) / maxX, (H - 76) / maxY), X = v => L + v * sc, Y = v => H - 40 - v * sc;
       const nx = nice(0, (W - L - 40) / sc), ny = nice(0, (H - 76) / sc);
       let o = "";
       nx.t.forEach(v => { if (X(v) < W - 12) o += line(X(v), Y(0), X(v), 26, "grid") + txt(X(v), H - 20, n(v), { c: "tick" }); });
       ny.t.forEach(v => { if (Y(v) > 30) o += line(L, Y(v), W - 14, Y(v), "grid") + txt(L - 8 - tw, Y(v) + 4, n(v), { c: "tick", a: "end" }); });
-      o += line(L, Y(0), W - 10, Y(0), "axis") + line(L, Y(0), L, 26, "axis") + txt(W - 10, H - 4, "distance (m)", { a: "end", c: "lab" }) + txt(6, 12, "height (m)", { a: "start", c: "lab" });
+      o += line(L, Y(0), W - 10, Y(0), "axis") + line(L, Y(0), L, 26, "axis") + (X(p.R) < W / 2 ? txt(W - 10, H - 4, "distance (m)", { a: "end", c: "lab" }) : txt(L, H - 4, "distance (m)", { a: "start", c: "lab" })) + txt(6, 12, "height (m)", { a: "start", c: "lab" });
       if (s.h > 0) o += rect(L - 12, Y(s.h), 12, s.h * sc, "obj", 0);
       const curve = (q, sp) => { const a = []; for (let i = 0; i <= 60; i++) { const u = q.T * i / 60; a.push([X(q.vx * u), Y(sp.h + q.vy * u - 0.5 * g * u * u)]); } return a; };
       if (kp) o += poly(curve(kp, st.kept), "kept") + txt(Math.min(W - 60, X(kp.R)), Y(0) - 8, `${n(st.kept.th)}°: ${n(kp.R, 1)} m`, { c: "lab" });
@@ -129,13 +129,13 @@
       const step = p.T > 3 ? 0.5 : 0.25;
       for (let u = 0; u <= t + 1e-6; u += step) o += circ(X(p.vx * u), Y(s.h + p.vy * u - 0.5 * g * u * u), 4.5, "ghostball g4");
       if (t === 0) for (let u = step; u <= p.T; u += step) o += circ(X(p.vx * u), Y(s.h + p.vy * u - 0.5 * g * u * u), 4.5, "ghostball g2");
-      const vs = 2.6;
+      const vs = Math.min(2.6, 34 / Math.max(p.vx, -p.vyf));
       if (p.vx > 0.3) o += arr(X(x), Y(y), X(x) + p.vx * vs, Y(y), "mv", "v_x", { lx: X(x) + p.vx * vs + 6, ly: Y(y) + 5, a: "start" });
-      if (Math.abs(vy) > 0.5) o += arr(X(x), Y(y), X(x), Math.min(H - 6, Y(y) - vy * vs), "mv", "v_y", vy > 0 ? { lx: X(x), ly: Y(y) - vy * vs - 8 } : { lx: X(x) + 9, ly: Math.min(H - 10, Y(y) - vy * vs), a: "start" });
+      if (Math.abs(vy) > 0.5) o += arr(X(x), Y(y), X(x), Y(y) - vy * vs, "mv", "v_y", vy > 0 ? { lx: X(x), ly: Y(y) - vy * vs - 8 } : { lx: X(x) + 9, ly: Math.min(H - 10, Y(y) - vy * vs), a: "start" });
       o += circ(X(x), Y(y), 7, "obj ink");
       const vf = Math.hypot(p.vx, p.vyf);
       let note;
-      if (s.th === 90) note = R`Straight up. There is no horizontal velocity, so it lands where it started.`;
+      if (s.th === 90) note = s.h > 0 ? R`Straight up. There is no horizontal velocity, so the range is 0 and it lands on the ground directly below the launch point.` : R`Straight up. There is no horizontal velocity, so it lands where it started.`;
       else if (s.th === 0 && s.h === 0) note = R`It is launched flat from ground level, so it is already on the ground. Raise the height or the angle.`;
       else if (s.th === 0) note = R`Launched horizontally, so $v_{0y} = 0$. The time in the air depends only on the height, not on the speed.`;
       else if (s.h === 0) note = R`It lands at the launch height, so the angle ` + n(90 - s.th) + R`° would give the same range.`;
@@ -201,7 +201,7 @@
       let note;
       if (q.edge) note = R`[o:Static friction is exactly at its maximum, and the acceleration is still zero.] Add the smallest extra weight and it will slide.`;
       else if (!q.moves) note = R`The pull is below the limit. Static friction is ` + n(q.fr, 1) + R` N, which is only what is needed, not the maximum of ` + n(q.lim, 1) + " N.";
-      else note = R`The tension (` + n(q.T, 1) + R` N) is less than the hanging block's weight (` + n(q.pull, 1) + R` N). That difference is what accelerates it.`;
+      else note = R`The tension (` + n(q.T) + R` N) is less than the hanging block's weight (` + n(q.pull) + R` N). That difference is what accelerates it.`;
       return { scene: svg(W, H, o, `Block of ${n(s.m1)} kilograms on a table tied to a hanging block of ${n(s.m2)} kilograms. Acceleration ${n(q.a)} meters per second squared.`), side, math: block(rows), note };
     }
   };
@@ -235,7 +235,7 @@
       const size = 24 + s.m * 1.3, margin = size + 8;
       let o = ground(8, W - 8, y0) + `<polygon points="${x0},${y0} ${x1},${y0} ${x1},${y1}" class="obj"/>`;
       if (s.th >= 8) o += path(`M ${x0 + 46} ${y0} A 46 46 0 0 0 ${x0 + 46 * Math.cos(th)} ${y0 - 46 * Math.sin(th)}`, "ln") + txt(x0 + 62 * Math.cos(th / 2), y0 - 62 * Math.sin(th / 2) + 5, n(s.th, 1) + "°", { a: "start", b: true });
-      const from = len - margin, to = 16, pos = from - (from - to) * d / SLIDE;
+      const from = len - margin, to = Math.min(120, 0.6 * from), pos = from - (from - to) * d / SLIDE;
       const cx = x0 + pos * Math.cos(th), cy = y0 - pos * Math.sin(th);
       o += `<g transform="rotate(${-s.th} ${cx} ${cy})">${rect(cx, cy - size, size, size, "obj ink2")}${txt(cx + size / 2, cy - size / 2 + 5, "m", { b: true, c: "inv" })}</g>`;
       if (q.a > 0.01) { const ax = cx + (size + 16) * -Math.sin(th), ay = cy - (size + 16) * Math.cos(th), l = 24 + q.a * 6, bx = ax + size * Math.cos(th), by = ay - size * Math.sin(th); o += arr(bx, by, bx - l * Math.cos(th), by + l * Math.sin(th), "ma", "a", { lx: bx - l * Math.cos(th) - 12, ly: by + l * Math.sin(th) }); }
@@ -299,7 +299,7 @@
     tries: [
       R`Lower the speed until the tension at the top is zero. Which force is turning the ball now?`,
       R`Go slower than that and press Play. What does the string do?`,
-      R`Change the speed and watch the difference between the two tensions. Does it change? (It is always 6 times the weight.)`],
+      R`Change the speed and watch the difference between the two tensions. Does it change? (As long as the string stays tight, it is always 6 times the weight.)`],
     controls: [
       { k: "m", label: "Ball mass", sym: "m", unit: "kg", min: 0.1, max: 2, step: 0.1, val: 0.5 },
       { k: "r", label: "String length (radius)", sym: "r", unit: "m", min: 0.2, max: 2, step: 0.1, val: 0.6 },
@@ -324,11 +324,11 @@
       o += circ(bx, by, 11, "obj ink") + txt(cx, H - 8, "speed now: " + n(p.v, 1) + " m/s", { b: true });
       const mx = Math.max(q.Tb, 1);
       const topF = [["F_g = " + n(q.W, 1) + " N", -90, q.W, "f-w", { dx: -14, lx: -8, ly: 4, a: "end" }]];
-      if (q.Tt > 0.005) topF.push(["F_T = " + n(q.Tt, 1) + " N", -90, q.Tt, "f-t", { dx: 14, lx: 10, ly: 4, a: "start" }]);
+      if (q.Tt > 0.005) topF.push(["F_T = " + n(q.Tt, q.Tt < 0.05 ? 2 : 1) + " N", -90, q.Tt, "f-t", { dx: 14, lx: 10, ly: 4, a: "start" }]);
       const side = (q.ok ? fbd("the ball at the top", topF, { shape: "ball", max: mx, len: 150, cy: 70, h: 250, min: 13, cap: "At the top" }) : `<div class="fbd nofbd"><p>The ball never reaches the top at this speed, so there is no diagram for the top.</p></div>`) +
-        fbd("the ball at the bottom", [["F_g = " + n(q.W, 1) + " N", -90, q.W, "f-w"], ["F_T = " + n(q.Tb, 1) + " N", 90, q.Tb, "f-t"]], { shape: "ball", max: mx, len: 150, cy: 180, h: 250, min: 13, cap: q.ok ? "At the bottom" : "At the bottom, if it had enough energy for this top speed" });
+        fbd("the ball at the bottom", [["F_g = " + n(q.W, 1) + " N", -90, q.W, "f-w"], ["F_T = " + n(q.Tb, 1) + " N", 90, q.Tb, "f-t"]], { shape: "ball", max: mx, len: 150, cy: 180, h: 250, min: 13, cap: q.ok ? "At the bottom" : "At the bottom, where it starts" });
       const rows = [["Slowest speed at the top that keeps the string tight", F(R`v_{min} = \sqrt{gr}`), `v_{min} = \\sqrt{(${b(g, "m/s²")})(${b(s.r, "m")})} = ${G(q.vmin, "m/s")}`]];
-      if (q.ok) rows.push(["Tension at the top. Gravity helps, so subtract the weight", F(R`F_{T,top} = \frac{mv_{top}^2}{r} − mg`), `F_{T,top} = \\frac{(${b(s.m, "kg")})(${b(s.v, "m/s")})^2}{${b(s.r, "m")}} − ${k(q.W, "N")} = ${G(q.Tt, "N", 1)}`]);
+      if (q.ok) rows.push(["Tension at the top. Gravity helps, so subtract the weight", F(R`F_{T,top} = \frac{mv_{top}^2}{r} − mg`), `F_{T,top} = \\frac{(${b(s.m, "kg")})(${b(s.v, "m/s")})^2}{${b(s.r, "m")}} − ${k(q.W, "N")} = ${G(q.Tt, "N", q.Tt < 0.05 ? 2 : 1)}`]);
       else rows.push(["Tension at the top", F(R`F_{T,top} = \frac{mv_{top}^2}{r} − mg`), `F_{T,top} = \\frac{(${b(s.m, "kg")})(${b(s.v, "m/s")})^2}{${b(s.r, "m")}} − ${k(q.W, "N")} = ${k(q.Tt, "N", 1)}`, R`\t{A string cannot push, so this is impossible.}`]);
       rows.push(["Speed at the bottom, from energy", F(R`v_{bot} = \sqrt{v_{top}^2 + 4gr}`), `v_{bot} = \\sqrt{(${b(s.v, "m/s")})^2 + 4(${b(g, "m/s²")})(${b(s.r, "m")})} = ${G(q.vb, "m/s")}`],
         ["Tension at the bottom. Gravity fights, so add the weight", F(R`F_{T,bot} = \frac{mv_{bot}^2}{r} + mg`), `F_{T,bot} = \\frac{(${b(s.m, "kg")})(${k(q.vb, "m/s")})^2}{${b(s.r, "m")}} + ${k(q.W, "N")} = ${G(q.Tb, "N", 1)}`]);
@@ -351,21 +351,29 @@
   function coast(s) {
     const key = [s.h1, s.h2, s.m, s.f].join();
     if (cc.key === key) return cc.v;
-    const pts = [], E = s.m * g * s.h1; let len = 0, px = 0, py = s.h1, stop = null;
+    const pts = [], E = s.m * g * s.h1; let len = 0, px = 0, py = s.h1, stop = null, at = null, rolls = false, back = false;
     for (let i = 0; i <= 1350; i++) {
-      const x = i / 10, y = trackY(x, s);
-      len += Math.hypot(x - px, y - py); px = x; py = y;
+      const x = i / 10, y = trackY(x, s), ds = Math.hypot(x - px, y - py), pull = s.m * g * (py - y);
+      /* until the first slope pulls harder than friction, a push cancels friction, so heat is counted only from there */
+      if (!rolls && x > 10 && x <= 50 && pull > s.f * ds) rolls = true;
+      if (rolls) len += ds;
       const U = s.m * g * y, Q = s.f * len, K = E - U - Q;
       pts.push({ x, y, len, U, Q, K });
-      /* the car rests on the flat top: friction there is given a push, so only stop it once it is on the slope */
-      if (stop === null && x > 10 && K < -1e-6 * E) stop = Math.max(0, i - 1);
+      if (stop === null && rolls && K < -1e-6 * E) {
+        /* the exact point between two steps where K reaches 0 */
+        const a = pts[i - 1], k0 = Math.max(0, a.K), u = k0 / (k0 - K), mid = (c, d) => c + u * (d - c);
+        stop = i - 1; back = -pull > s.f * ds;
+        at = { x: mid(a.x, x), y: mid(a.y, y), len: mid(a.len, len), U: mid(a.U, U), Q: mid(a.Q, Q), K: 0 };
+      }
+      px = x; py = y;
     }
-    cc.key = key; cc.v = { pts, E, stop, L: len };
+    if (!rolls) { stop = 100; at = pts[100]; }
+    cc.key = key; cc.v = { pts, E, stop, at, rolls, back, L: len };
     return cc.v;
   }
   LABS.coaster = {
     title: "Roller coaster with energy bars", wideSide: true,
-    blurb: R`The car starts from rest at the top of the first hill. Move the position slider or press Play and watch energy change form. The dashed line marks the total energy it started with.`,
+    blurb: R`The car starts from rest at the top of the first hill. If there is friction, a push cancels it until the slope can pull the car by itself, and heat is counted from that point. Move the position slider or press Play and watch energy change form. The dashed line marks the total energy it started with.`,
     tries: [
       R`With friction at 0, make the second hill higher than the first. What happens, and why?`,
       R`With friction at 0, change only the mass. Does the speed in the valley change?`,
@@ -385,9 +393,8 @@
       return s.pos < lim / 13.5 - 1e-6;
     }, label: "Play" },
     draw(s, W) {
-      const c = coast(s), lim = c.stop === null ? 1350 : c.stop, want = Math.round(s.pos / 100 * 1350), i = Math.min(want, lim), stopped = c.stop !== null && want >= lim, q0 = c.pts[i];
-      /* where it stops, all the energy that is not heat is height */
-      const p = stopped ? Object.assign({}, q0, { K: 0, U: c.E - q0.Q, y: (c.E - q0.Q) / (s.m * g) }) : q0;
+      const c = coast(s), lim = c.stop === null ? 1350 : c.stop, want = Math.round(s.pos / 100 * 1350), i = Math.min(want, lim), stopped = c.stop !== null && want >= lim;
+      const p = stopped ? c.at : c.pts[i];
       const K = Math.max(0, p.K), v = Math.sqrt(2 * K / s.m);
       const w = Math.min(W, 560), H = 280, top = 40, sx = (w - 40) / 135, sy = (H - top - 44) / 52, X = x => 20 + x * sx, Y = y => H - 38 - y * sy;
       let o = ground(8, w - 8, Y(0) + 14);
@@ -404,9 +411,13 @@
       e += col(38, K, "bar-k", "kinetic K") + col(136, p.U, "bar-u", "potential U") + col(234, p.Q, "bar-q", "heat");
       const side = `<div class="fbd">${svg(bw, bh - 24, e, `Energy bars. Kinetic ${n(K / 1000, 1)} kilojoules, potential ${n(p.U / 1000, 1)}, heat ${n(p.Q / 1000, 1)}.`)}<p class="fbdname">${n(K / 1000, 1)} + ${n(p.U / 1000, 1)} + ${n(p.Q / 1000, 1)} = ${n((K + p.U + p.Q) / 1000, 1)} kJ</p></div>`;
       let note;
-      if (stopped) note = R`[o:The car runs out of kinetic energy here, ` + n(p.y, 1) + R` m up, and rolls back.] It does not have enough energy left to go higher.`;
+      if (stopped && !c.rolls) note = R`[o:Friction is too large for the car to roll by itself.] Even on the steepest part of the first slope, gravity's pull along the track is not stronger than the ` + n(s.f) + R` N of friction.`;
+      else if (stopped && p.x > 120) note = R`[o:The car stops here, on the level track.] Friction has turned all ` + n(c.E / 1000, 1) + R` kJ of the starting energy into heat.`;
+      else if (stopped && c.back) note = R`[o:The car runs out of kinetic energy here, ` + n(p.y, 1) + R` m up, and rolls back.] It does not have enough energy left to go higher.`;
+      else if (stopped) note = R`[o:The car runs out of kinetic energy here, ` + n(p.y, 1) + R` m up, and stays there.] Gravity's pull along the track here is not stronger than friction.`;
       else if (i === 0) note = R`At rest at the start, so all of the energy is potential. Press Play.`;
       else if (s.f === 0) note = R`With no friction, $K + U$ is the same everywhere. The speed depends only on how far the car has dropped, not on its mass.`;
+      else if (p.len === 0) note = R`A push is canceling friction here, until the slope can pull the car by itself. Heat is counted from that point on.`;
       else note = R`Friction has turned ` + n(p.Q / 1000, 1) + R` kJ into heat over ` + n(p.len, 0) + R` m of track. $K + U$ shrinks, but the three bars still add up to the same total.`;
       return {
         scene: svg(w, H, o, `Roller coaster car at height ${n(p.y, 1)} meters moving at ${n(v, 1)} meters per second.`), side, note,

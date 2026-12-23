@@ -127,21 +127,21 @@
       R`**Static friction** acts when the surfaces are not sliding on each other. It takes whatever value is needed to prevent sliding, from zero up to a maximum.`,
       R`**Kinetic friction** acts when the surfaces are sliding. Its size stays the same whatever the speed.`,
       R`The **coefficient of friction** ($μ$, "mu") says how grippy two surfaces are. It has no units. For the same pair of surfaces, $μ_s$ is usually larger than $μ_k$.`,
-      R`[o:At the instant static friction reaches its maximum, the acceleration is still zero.] The object moves only when the push goes above that maximum.`,
+      R`[o:When you push something at rest on a floor, the acceleration is still zero at the instant static friction reaches its maximum.] The object moves only when the push goes above that maximum.`,
       R`Friction depends on the normal force and on $μ$. It does not depend on the contact area.`,
       R`Decision routine: (1) find the friction needed to stay still, (2) find the maximum $μ_sF_N$, (3) if needed ≤ maximum, it stays and friction equals what is needed. Otherwise it slides and you switch to $μ_kF_N$.`,
-      R`[o:On a ramp with no other forces, the mass cancels.] A heavy box and a light box slip at the same angle and slide with the same acceleration.`,
+      R`[o:On a ramp with no other forces, the mass cancels.] A heavy box and a light box made of the same material slip at the same angle and slide with the same acceleration.`,
       R`Friction can point forward. It is what pushes your shoe forward when you walk, and what drags a box along with a speeding-up truck.`
     ],
     analogy: R`**Moving a heavy couch.** Push gently and nothing happens, because the floor pushes back exactly as hard. Push harder and the floor pushes back harder. Then suddenly it breaks loose, and after that it is easier to keep it moving than it was to start it. That drop is the change from static to kinetic friction.`,
     formulas: [
       { f: R`F_{fs} ≤ μ_sF_N`, m: R`Static friction can be anything from zero up to $μ_sF_N$.`, w: R`The surfaces are not sliding. Use the = sign only at the point of slipping.`, ap: true },
-      { f: R`F_{fk} = μ_kF_N`, m: R`Kinetic friction has one fixed size.`, w: R`The surfaces are sliding.`, ap: true },
+      { f: R`F_{fk} = μ_kF_N`, m: R`Kinetic friction has one size for a given normal force. The sheet prints only one friction line, $F_f ≤ μF_N$. For sliding, use the = sign with $μ_k$.`, w: R`The surfaces are sliding.`, ap: true },
       { f: R`\tanθ_{max} = μ_s`, m: R`The steepest ramp angle at which an object stays put. No mass appears.`, w: R`An object on a ramp that is just about to slip.` },
       { f: R`a = g(\sinθ − μ_k \cosθ)`, m: R`Acceleration while sliding down a rough ramp. No mass appears.`, w: R`Sliding down a ramp with only gravity, the normal force and friction.` }
     ],
     mistakes: [
-      { x: R`Saying the object accelerates when static friction reaches its maximum.`, ok: R`At the maximum, push = friction, so $ΣF = 0$ and $a = 0$. The acceleration starts only after it breaks loose and friction drops to the kinetic value.`, mine: true },
+      { x: R`Saying an object you push on a floor accelerates when static friction reaches its maximum.`, ok: R`At the maximum, push = friction, so $ΣF = 0$ and $a = 0$. The acceleration starts only after it breaks loose and friction drops to the kinetic value.`, mine: true },
       { x: R`Thinking a heavier box slides down a ramp faster, or slips sooner.`, ok: R`Gravity's pull, the normal force and friction all contain $m$, and so does $ma$. Divide it out and only $g$, $θ$ and $μ$ are left.`, mine: true },
       { x: R`Setting static friction equal to $μ_sF_N$ automatically.`, ok: R`That is only the maximum. A box that nobody pushes on a level floor has zero static friction.` },
       { x: R`Using $F_N = mg$ on a ramp.`, ok: R`On a ramp $F_N = mg \cosθ$. An angled push or pull also changes the normal force.` }
@@ -231,7 +231,7 @@
       R`[o:The spring force changes as the spring moves, so the acceleration changes too.] Kinematic equations do not work here. Use energy (Unit 3) for speeds.`,
       R`When a mass hangs at rest from a spring, the spring force balances the weight.`
     ],
-    analogy: R`**A linear mechanical keyboard switch.** Press the key a little and it pushes back a little. Press it twice as far and it pushes back twice as hard. A switch with a stiffer spring has a bigger $k$. Let go and it always returns to the same resting height.`,
+    analogy: R`**A linear mechanical keyboard switch.** Every extra millimeter you press adds the same extra push. (The spring inside is already squeezed a little at rest, so count $Δx$ from its natural length, not from the top of the key.) A switch with a stiffer spring has a bigger $k$. Let go and it always returns to the same resting height.`,
     formulas: [
       { f: R`F_s = −kΔx`, m: R`Hooke's law. The spring force is stiffness times stretch, pointing back toward natural length.`, w: R`Any ideal spring that is stretched or squeezed.`, ap: true },
       { f: R`k = \frac{|F_s|}{|Δx|}`, m: R`Stiffness is force divided by stretch.`, w: R`Finding $k$ from a measurement, or from the slope of a graph.` },
@@ -246,7 +246,7 @@
     problems: [
       {
         title: "Finding k, then riding an elevator",
-        q: R`A spring has a natural length of 0.20 m. When a 0.50 kg block hangs at rest from it, its length is 0.25 m. (a) Find the spring constant. (b) The spring and block hang in an elevator that accelerates upward at 2.0 m/s². How far does the spring stretch once the block moves steadily with the elevator?`,
+        q: R`A spring has a natural length of 0.20 m. When a 0.50 kg block hangs at rest from it, its length is 0.25 m. (a) Find the spring constant. (b) The spring and block hang in an elevator that accelerates upward at 2.0 m/s². How far does the spring stretch once the block has stopped bouncing and has the same acceleration as the elevator?`,
         given: [R`$m = 0.50~kg$`, R`natural length $= 0.20~m$`, R`length with the block $= 0.25~m$`, R`$a = 2.0~m/s²$ up in part (b)`, R`$g = 10~m/s²$`],
         find: [R`(a) the spring constant $k$`, R`(b) the new stretch $Δx$`],
         fbd: () => fbd("the block at rest", [["F_g = 5.0 N", -90, 5, "f-w"], ["F_s = 5.0 N", 90, 5, "f-t"]], { max: 6 }) + fbd("the block in the elevator", [["F_g = 5.0 N", -90, 5, "f-w"], ["F_s = 6.0 N", 90, 6, "f-t"]], { max: 6 }),
@@ -301,12 +301,12 @@
     s += arr(138, 113, 138, 168, "f-w", "F_g", { lx: 148, ly: 166, a: "start" }) + arr(138, 113, 138, 58, "f-n", "F_N", { lx: 148, ly: 66, a: "start" }) + txt(34, 122, "center", { s: 12 });
     /* banked */
     s += lab(330, 20, "Banked curve, no friction", "part of the normal force points in") + `<polygon points="236,170 420,170 420,84" class="obj"/>`;
-    s += `<g transform="rotate(-25 340 110)">${rect(314, 86, 52, 32, "obj")}</g>` + arr(337, 102, 306, 36 + 8, "f-n", "F_N", { lx: 296, ly: 62, a: "end" }) + arr(337, 102, 337, 160, "f-w", "F_g", { lx: 347, ly: 158, a: "start" }) + txt(248, 122, "center", { s: 12 });
+    s += `<g transform="rotate(-25 340 110)">${rect(314, 86, 52, 32, "obj")}</g>` + arr(337, 102, 310, 36 + 8, "f-n", "F_N", { lx: 296, ly: 62, a: "end" }) + arr(337, 102, 337, 160, "f-w", "F_g", { lx: 347, ly: 158, a: "start" }) + txt(248, 122, "center", { s: 12 });
     /* vertical circle */
     s += lab(545, 20, "Ball on a string", "tension and weight share it") + circ(545, 122, 52, "ring") + circ(545, 122, 3, "dot");
     s += circ(545, 70, 8, "obj ink") + circ(545, 174, 8, "obj ink");
-    s += arr(541, 70, 541, 98, "f-w", "F_g", { lx: 533, ly: 96, a: "end" }) + arr(550, 70, 550, 104, "f-t", "F_T", { lx: 558, ly: 98, a: "start" });
-    s += arr(550, 174, 550, 132, "f-t", "F_T", { lx: 558, ly: 150, a: "start" }) + arr(541, 174, 541, 202, "f-w", "F_g", { lx: 533, ly: 200, a: "end" });
+    s += arr(541, 70, 541, 89, "f-w", "F_g", { lx: 533, ly: 90, a: "end" }) + arr(550, 70, 550, 89, "f-t", "F_T", { lx: 558, ly: 90, a: "start" });
+    s += arr(550, 174, 550, 117, "f-t", "F_T", { lx: 558, ly: 142, a: "start" }) + arr(541, 174, 541, 193, "f-w", "F_g", { lx: 533, ly: 196, a: "end" });
     /* conical */
     s += lab(200, 238, "Conical pendulum", "sideways part of tension points in") + line(150, 268, 250, 268, "thick") + line(200, 268, 266, 356, "ln") + `<ellipse cx="200" cy="356" rx="66" ry="13" class="ring"/>` + line(200, 268, 200, 356, "dash") + circ(266, 356, 9, "obj ink");
     s += arr(266, 356, 230, 308, "f-t", "F_T", { lx: 262, ly: 314, a: "start" }) + arr(266, 356, 266, 404, "f-w", "F_g", { lx: 276, ly: 400, a: "start" }) + txt(210, 296, "θ", { b: true, a: "start" });
@@ -316,7 +316,7 @@
   }
   LESSONS.push({
     id: "2-9", unit: 2, n: "2.9", title: "Circular motion", focus: true,
-    idea: R`Turning is accelerating, even at a steady speed. To move in a circle, the real forces on an object must add up to a net force that points toward the center.`,
+    idea: R`Turning is accelerating, even at a steady speed. To move in a circle at a steady speed, the real forces on an object must add up to a net force that points toward the center.`,
     lab: "circle",
     figs: [{ draw: rolesFig, cap: R`"Centripetal force" is a job, not a force. In each picture, look for the real force (or part of one) that points to the center.` }],
     points: [
@@ -324,7 +324,7 @@
       R`**Uniform circular motion** means moving in a circle at constant speed. The velocity still changes, because its direction does.`,
       R`The velocity is always **tangential**: it touches the circle at one point and is perpendicular to the radius. If the string breaks, the ball leaves in a straight line along the tangent.`,
       R`[o:Never draw a "centripetal force" on a free body diagram.] Draw the real forces, choose the direction toward the center as positive, and set their sum equal to $mv²/r$.`,
-      R`There is no outward force. In a turning car you feel pushed outward because your body tries to go straight while the car turns under you.`,
+      R`Turning does not create an outward force. (A real force can still point away from the center, like gravity at the bottom of a vertical circle.) In a turning car you feel pushed outward because your body tries to go straight while the car turns under you.`,
       R`Flat curve: static friction points to the center. The mass cancels, so trucks and bikes with the same tires have the same safe speed.`,
       R`Banked curve: the road tilts, so part of the normal force points to the center. At one special speed no friction is needed. [o:On the AP exam, banked curves with friction appear only as word questions, without calculations.]`,
       R`Vertical circle: tension is smallest at the top and largest at the bottom, because gravity helps at the top and fights at the bottom.`,
@@ -350,7 +350,7 @@
     ],
     mistakes: [
       { x: R`Drawing $mv²/r$ or "centripetal force" as an arrow.`, ok: R`It is the total of the real forces. Put it on the other side of the equals sign.` },
-      { x: R`Stopping at $v² = 400$.`, ok: R`Every speed in this topic comes out of a $v²$, so every one needs a square root at the end.`, mine: true },
+      { x: R`Stopping at $v² = 400$.`, ok: R`A speed that you find from $mv²/r$ comes out as $v²$, so it needs a square root at the end. A speed from $v = 2πr/T$ does not.`, mine: true },
       { x: R`Mixing up the signs at the top and the bottom.`, ok: R`Point your positive axis at the center each time. At the top gravity points toward the center (+). At the bottom it points away (−).` },
       { x: R`Believing a heavier car needs a slower speed on a flat curve.`, ok: R`$μ_smg = mv²/r$ has $m$ on both sides, so it cancels, just as it does on a ramp.`, mine: true },
       { x: R`Using the string's length as the radius of a conical pendulum.`, ok: R`The circle is horizontal, so its radius is $r = L \sinθ$.` }

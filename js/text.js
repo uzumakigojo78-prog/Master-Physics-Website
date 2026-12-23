@@ -44,7 +44,7 @@
       if (c === "_") { i++; return `<sub>${group(true)}</sub>`; }
       if (c === "^") { i++; return `<sup>${group(true)}</sup>`; }
       if (c === "~") {
-        const u = /^[^\s{}(),=;|]+/.exec(src.slice(i + 1))[0];
+        const u = /^[^\s{}(),=;|\\]+/.exec(src.slice(i + 1))[0];
         i += u.length + 1;
         return `<span class="u">\u202f${esc(u)}</span>`;
       }

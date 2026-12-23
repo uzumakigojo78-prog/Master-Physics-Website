@@ -158,7 +158,7 @@
     [R`0 N, because the car stays on the road`, R`It is turning, so it needs a net force toward the center.`]]);
   all("2-9", R`A ball on a string moves in a level circle at constant speed. Choose every true statement.`, [
     [R`Its acceleration points toward the center`, R`The direction of the velocity keeps turning inward.`, true],
-    [R`Doubling the speed makes the inward force four times as large`, R`$F = mv²/r$, and the speed is squared.`, true],
+    [R`Doubling the speed in the same circle makes the inward force four times as large`, R`$F = mv²/r$ with the same $r$, and the speed is squared.`, true],
     [R`An outward force balances the inward one`, R`If the forces balanced, the ball would go straight.`, false],
     [R`If the string breaks, the ball leaves along the tangent`, R`With no inward force it keeps the velocity it had.`, true]]);
 

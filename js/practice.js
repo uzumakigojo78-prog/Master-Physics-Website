@@ -187,8 +187,8 @@
     if (withAnswer) {
       s += line(p.X(0), p.Y(0), p.X(1.6), p.Y(9.6), "thick2");
       [[0.17, 1], [0.37, 2.25], [0.68, 4], [1.03, 6.25], [1.51, 9]].forEach(q => { s += circ(p.X(q[0]), p.Y(q[1]), 5, "dot"); });
-      [[0.25, 1.5], [1.5, 9]].forEach((q, i) => { s += path(`M ${p.X(q[0]) - 6} ${p.Y(q[1]) - 6} l 12 12 m 0 -12 l -12 12`, "c-o ln cur"); });
-      s += txt(p.X(0.25) + 12, p.Y(1.5) + 16, "(0.25, 1.5)", { a: "start", s: 13 }) + txt(p.X(1.5) - 14, p.Y(9) - 6, "(1.50, 9.0)", { a: "end", s: 13 });
+      [[0.25, 1.5], [1.25, 7.5]].forEach((q, i) => { s += path(`M ${p.X(q[0]) - 6} ${p.Y(q[1]) - 6} l 12 12 m 0 -12 l -12 12`, "c-o ln cur"); });
+      s += txt(p.X(0.25) + 12, p.Y(1.5) + 16, "(0.25, 1.5)", { a: "start", s: 13 }) + txt(p.X(1.25) - 14, p.Y(7.5) - 6, "(1.25, 7.5)", { a: "end", s: 13 });
     }
     return svg(510, 312, s, "Graph of launch speed squared against stopping distance. Five points lie close to a straight line through the origin with a slope of 6.0 meters per second squared.");
   }
@@ -213,7 +213,7 @@
       ],
       sol: [
         { l: "(a) i.", fig: () => fbd("the block on the rough section", [["F_g = 5.0 N", -90, 5, "f-w"], ["F_N = 5.0 N", 90, 5, "f-n"], ["F_f = 2.0 N", 180, 2, "f-f"]]),
-          steps: [["What to draw", R`Three objects act on the block: Earth (weight, down), the table (normal force, up), and the table's rough surface (friction, left, against the motion). The weight and the normal force have equal lengths. [o:There is no forward force.] The block moves right because it was already moving right.`]],
+          steps: [["What to draw", R`Two objects act on the block, and they make three forces: Earth (weight, down) and the table (normal force, up, and friction, left, against the motion). The weight and the normal force have equal lengths. [o:There is no forward force.] The block moves right because it was already moving right.`]],
           rubric: [R`Weight down and normal force up, equal in length and labeled`, R`Friction to the left, labeled, and no extra forces`] },
         { l: "(a) ii.", steps: [
           ["Write energy conservation from the release point to the end of the rough section", R`Take the table as $y = 0$. The block starts with only potential energy. Friction turns some of it into heat.`, R`$\p{mgH = \frac{1}{2}mv^2 + F_fd}$`],
@@ -296,7 +296,7 @@
           ["Why the largest reading?", R`Just before it slips, the block is still at rest with $a = 0$, so the pull equals the maximum static friction. [o:This is the idea from your mistake list, used as a measuring tool.]`]],
           rubric: [R`Measures the pull at the moment of slipping and the total mass, with a method that would work`, R`Changes one quantity over several values and repeats trials (or another valid way to reduce uncertainty)`] },
         { l: "(a) ii.", steps: [
-          ["Match the physics to a straight line", R`$\p{F_{fs,max} = μ_sF_N}$`, R`The table is level and the string is level, so $F_N = mg$. Compare with $y = (\t{slope})x$.`, R`Graph the largest pull (vertical axis, N) against the normal force $mg$ (horizontal axis, N). Draw a best-fit line. The slope is $μ_s$.`]],
+          ["Match the physics to a straight line", R`$\p{F_{fs,max} = μ_sF_N}$`, R`The table is level and the string is level, so $F_N = mg$, where $m$ is the total mass of the block and the masses on it. Compare with $y = (\t{slope})x$.`, R`Graph the largest pull (vertical axis, N) against the normal force $mg$ (horizontal axis, N). Draw a best-fit line. The slope is $μ_s$.`]],
           ans: R`Graph $F_{pull,max}$ against $F_N$. The slope is $μ_s$`,
           rubric: [R`Names two quantities that give a straight line, such as largest pull and normal force`, R`Says correctly how the slope gives $μ_s$`] },
         { l: "(b) i.", steps: [
@@ -308,7 +308,7 @@
           steps: [["What earns the points", R`Square each speed first. Label both axes with a quantity and a unit. Choose a scale so that the points fill more than half of each axis. Draw one straight line with about as many points above it as below it. Do not connect the dots.`]],
           rubric: [R`Labels the axes with units and uses an even scale that fills the grid`, R`Plots all the points correctly`, R`Draws a straight best-fit line that follows the points`] },
         { l: "(c)", steps: [
-          ["Find the slope from two points on the line", R`[o:Use points on the line, not data points.] They are marked with orange crosses on the graph.`, R`$\p{\t{slope} = \frac{Δ(v_0^2)}{Δd}}$`, R`$\t{slope} = \frac{9.0~m²/s² − 1.5~m²/s²}{1.50~m − 0.25~m} = \frac{7.5~m²/s²}{1.25~m} = 6.0~m/s²$`],
+          ["Find the slope from two points on the line", R`[o:Use points on the line, not data points.] They are marked with orange crosses on the graph.`, R`$\p{\t{slope} = \frac{Δ(v_0^2)}{Δd}}$`, R`$\t{slope} = \frac{7.5~m²/s² − 1.5~m²/s²}{1.25~m − 0.25~m} = \frac{6.0~m²/s²}{1.00~m} = 6.0~m/s²$`],
           ["Turn the slope into the coefficient", R`$\p{\t{slope} = 2μ_kg}$, so $\p{μ_k = \frac{\t{slope}}{2g}}$`, R`$\r{μ_k} = \frac{6.0~m/s²}{2(\b{10~m/s²})} = 0.30$`, R`The units cancel, as they should for a coefficient of friction.`]],
           ans: R`$μ_k = 0.30$`,
           rubric: [R`Calculates the slope from two points on the best-fit line, with units`, R`Uses the slope correctly to find $μ_k$, close to 0.30`] }
@@ -328,7 +328,7 @@
       sol: [
         { l: "(a)", steps: [
           ["Claim", R`Satellite Y is slower than satellite X.`],
-          ["Reasoning", R`Gravity is the only force on each satellite, and it provides the acceleration toward the planet. Gravity weakens with the square of the distance, so at twice the radius Y's acceleration is one fourth of X's. A satellite with less acceleration bends its path more gently. Y's circle is only twice as wide, so it needs much less speed to follow it with that small acceleration.`, R`Y's extra mass makes no difference. It doubles the pull of gravity, but it also doubles the force needed to turn the satellite.`]],
+          ["Reasoning", R`Gravity is the only force on each satellite, and it provides the acceleration toward the planet. Gravity weakens with the square of the distance, so at twice the radius Y's acceleration is one fourth of X's. A satellite with less acceleration bends its path more gently. Y's circle is only twice as wide, so it needs less speed to follow it with that small acceleration.`, R`Y's extra mass makes no difference. It doubles the pull of gravity, but it also doubles the force needed to turn the satellite.`]],
           ans: R`$v_Y$ is less than $v_X$`,
           rubric: [R`Says that Y is slower`, R`Says that gravity, and so the centripetal acceleration, is weaker at the larger radius`, R`Says that the satellite's mass does not matter, because force and inertia grow together`] },
         { l: "(b)", fig: () => fbd("either satellite", [["F_g (toward the planet)", -90, 10, "f-w"]], { cap: "Forces on either satellite. Gravity is the only one." }),

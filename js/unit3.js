@@ -28,7 +28,7 @@
       R`To go backward from $K$ to speed, you need a square root.`,
       R`Kinetic energy depends on the reference frame, because speed does. A backpack on your lap in a train has no kinetic energy in the train's frame, but plenty in the ground's frame.`
     ],
-    analogy: R`**Braking distance.** A car at 60 mph does not need twice the stopping distance of a car at 30 mph. It needs about 4 times the distance, because the brakes have 4 times the energy to get rid of. That is the square at work.`,
+    analogy: R`**Braking distance.** A car at 60 mph does not need twice the braking distance of a car at 30 mph. With the same braking force it needs about 4 times the distance, because the brakes have 4 times the energy to get rid of. That is the square at work.`,
     formulas: [
       { f: R`K = \frac{1}{2}mv^2`, m: R`Kinetic energy is half the mass times the speed squared.`, w: R`Anything moving.`, ap: true },
       { f: R`v = \sqrt{\frac{2K}{m}}`, m: R`The same formula solved for speed.`, w: R`You know the energy and want the speed.` }
@@ -122,7 +122,7 @@
         q: R`A 10 kg crate starts from rest on a level floor. A rope pulls it with 60 N at 37° above the horizontal for 5.0 m. The coefficient of kinetic friction is 0.25. Use sin 37° = 0.60 and cos 37° = 0.80. Find (a) the work done by the rope, (b) the work done by friction, and (c) the final speed.`,
         given: [R`$m = 10~kg$, $v_0 = 0~m/s$`, R`$F_T = 60~N$ at $θ = 37°$`, R`$\sinθ = 0.60$, $\cosθ = 0.80$`, R`$d = 5.0~m$`, R`$μ_k = 0.25$`, R`$g = 10~m/s²$`],
         find: [R`(a) the work $W_T$ done by the rope`, R`(b) the work $W_f$ done by friction`, R`(c) the final speed $v$`],
-        fbd: () => fbd("the crate", [["F_g = 100 N", -90, 100, "f-w"], ["F_N = 64 N", 90, 64, "f-n", { lx: -10, ly: 4, a: "end" }], ["F_T = 60 N", 37, 60, "f-t"], ["F_f = 16 N", 180, 16, "f-f"]]),
+        fbd: () => fbd("the crate", [["F_g = 100 N", -90, 100, "f-w"], ["F_N = 64 N", 90, 64, "f-n", { lx: -10, ly: 4, a: "end" }], ["F_T = 60 N", 37, 60, "f-t"], ["F_f = 16 N", 180, 16, "f-f"]], { len: 100, h: 290 }),
         steps: [
           ["(a) Work done by the rope", R`$\p{W_T = F_Td \cosθ}$`, R`$\r{W_T} = (\b{60~N})(\b{5.0~m})(\b{0.80})$`, R`$\r{W_T} = 240~J$`],
           ["(b) Find friction, starting from the normal force", R`The rope's upward part holds up some of the weight.`, R`$\p{F_N = mg − F_T \sinθ}$`, R`$F_N = (\b{10~kg})(\b{10~m/s²}) − (\b{60~N})(\b{0.60})$`, R`$F_N = 100~N − 36~N = 64~N$`, R`$\p{F_f = μ_kF_N}$`, R`$F_f = (\b{0.25})(64~N) = 16~N$`, R`Friction points against the motion, so its work is negative.`, R`$\p{W_f = −F_fd}$`, R`$\r{W_f} = −(16~N)(\b{5.0~m}) = −80~J$`],
@@ -133,7 +133,7 @@
       },
       {
         title: "Exam level: work from a graph",
-        q: R`A 4.0 kg cart starts from rest on a frictionless track. The graph shows the horizontal force on it. Find (a) the work done on the cart from x = 0 to x = 5.0 m and (b) its speed at 5.0 m.`,
+        q: R`A 4.0 kg cart starts from rest on a level, frictionless track. The graph shows the horizontal force on it. Find (a) the work done on the cart from x = 0 to x = 5.0 m and (b) its speed at 5.0 m.`,
         scene: () => {
           const p = plot({ x: 60, y: 34, w: 300, h: 150, xr: [0, 6], yr: [0, 10], xt: [0, 1, 2, 3, 4, 5, 6], yt: [2, 4, 6, 8, 10], xl: "x (m)", yl: "F (N)" });
           return svg(400, 226, area([[p.X(0), p.Y(0)], [p.X(0), p.Y(8)], [p.X(3), p.Y(8)], [p.X(5), p.Y(0)]], "shade") + p.s + poly([[p.X(0), p.Y(8)], [p.X(3), p.Y(8)], [p.X(5), p.Y(0)]], "thick") + txt(p.X(1.5), p.Y(3.6), "24 J", { b: true }) + txt(p.X(3.62), p.Y(1.6), "8 J", { b: true }), "Force is 8 newtons from 0 to 3 meters, then falls in a straight line to zero at 5 meters.");
@@ -227,7 +227,7 @@
         q: R`A 1.0 kg block on a frictionless table is held at rest against a spring with k = 400 N/m, squeezed by 0.20 m. Find (a) the energy stored now, (b) the energy that was stored when the squeeze was only 0.10 m, and (c) the force your hand uses to hold the block.`,
         given: [R`$m = 1.0~kg$`, R`$k = 400~N/m$`, R`$Δx = 0.20~m$ now, $0.10~m$ before`, R`$g = 10~m/s²$`],
         find: [R`(a) the energy $U_{0.20}$`, R`(b) the energy $U_{0.10}$`, R`(c) the holding force $F_{hand}$`],
-        fbd: () => fbd("the block held still", [["F_g = 10 N", -90, 10, "f-w"], ["F_N = 10 N", 90, 10, "f-n", { lx: 0, ly: -14, a: "middle" }], ["F_s = 80 N", 0, 80, "f-t"], ["F_{hand} = 80 N", 180, 80, "f-t"]]),
+        fbd: () => fbd("the block held still", [["F_g = 10 N", -90, 10, "f-w"], ["F_N = 10 N", 90, 10, "f-n", { lx: 0, ly: -14, a: "middle" }], ["F_s = 80 N", 0, 80, "f-t"], ["F_{hand} = 80 N", 180, 80, "f-t"]], { len: 128, w: 420 }),
         steps: [
           ["(a) Energy at 0.20 m", R`$\p{U_s = \frac{1}{2}k(Δx)^2}$`, R`$\r{U_{0.20}} = \frac{1}{2}(\b{400~N/m})(\b{0.20~m})^2$`, R`$\r{U_{0.20}} = \frac{1}{2}(400~N/m)(0.040~m²) = 8.0~J$`],
           ["(b) Energy at 0.10 m", R`$\r{U_{0.10}} = \frac{1}{2}(\b{400~N/m})(\b{0.10~m})^2$`, R`$\r{U_{0.10}} = \frac{1}{2}(400~N/m)(0.010~m²) = 2.0~J$`, R`[o:Half the squeeze stored only one fourth of the energy.]`],
@@ -256,7 +256,7 @@
         [R`It increases, becoming less negative`, R`$U_G = −Gm_1m_2/r$. A bigger $r$ makes the fraction smaller, so $U_G$ moves up toward zero.`],
         [R`It decreases, becoming more negative`, R`That is what happens when the satellite moves closer.`],
         [R`It decreases, because gravity gets weaker`, R`The force gets weaker, but it still takes work to pull the masses apart, and that work is stored.`],
-        [R`It stays the same, because energy is conserved`, R`Something outside the system, such as a rocket engine, adds energy to change the orbit.`]] }
+        [R`It stays the same, because energy is conserved`, R`Conservation is about the total energy, not about $U_G$ alone. $U_G$ depends on $r$, so it changes when $r$ changes.`]] }
     ]
   });
 
@@ -297,7 +297,7 @@
       R`Friction and drag turn mechanical energy into **thermal energy** (heat). The total is still conserved, but $K + U$ goes down.`,
       R`The heat made by sliding friction is $F_{fk}d$, where $d$ is the length of the path.`,
       R`Method: (1) choose the system, (2) choose a start point and an end point, (3) list the kinds of energy at each, (4) write one equation.`,
-      R`An **energy bar chart** shows this as a picture. With no friction the bars add up to the same height at every point.`,
+      R`An **energy bar chart** shows this as a picture. If only gravity and springs do work, the bars add up to the same height at every point.`,
       R`[o:The mass often cancels.] If every term has an $m$, divide it out. That is why the speed at the bottom of a frictionless slide does not depend on who is sliding.`,
       R`Energy tells you speeds and heights. It does not tell you the time or the direction. Use kinematics or forces for those.`
     ],
@@ -413,7 +413,7 @@
     formulas: [
       { f: R`P_{avg} = \frac{W}{Δt} = \frac{ΔE}{Δt}`, m: R`Average power is work (or energy change) per second.`, w: R`You know the total energy and the total time.`, ap: true },
       { f: R`P_{inst} = F_∥v = Fv \cosθ`, m: R`Power at one moment: the part of the force along the motion times the speed.`, w: R`You know the speed at that moment, or the speed is constant.`, ap: true },
-      { f: R`W = PΔt`, m: R`Energy is power multiplied by time.`, w: R`Finding how much energy a machine uses.` }
+      { f: R`W = P_{avg}Δt`, m: R`Energy is average power multiplied by time. If the power is steady, that is just the power.`, w: R`Finding how much energy a machine uses.` }
     ],
     mistakes: [
       { x: R`Multiplying energy by time to get power.`, ok: R`W = J/s, so divide by seconds. Multiply only when you have the power and want the energy.`, mine: true },

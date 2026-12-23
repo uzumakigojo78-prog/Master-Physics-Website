@@ -68,7 +68,7 @@
     g: [R`v_{car} = \b{30~m/s}`, R`v_{0,police} = \b{0~m/s}`, R`a_{police} = \b{4.0~m/s²}`], f: [R`#(a) the time $t$`, R`#(b) the police car's speed`],
     s: [["Write both positions", R`\p{x_{car} = v_{car}t}`, R`\p{x_{police} = \frac{1}{2}at^2}`], [R`(a) Set them equal and divide by t`, R`\p{v_{car}t = \frac{1}{2}at^2}`, R`\p{t = \frac{2v_{car}}{a}}`, R`\r{t} = \frac{2(\b{30~m/s})}{\b{4.0~m/s²}} = 15~s`], ["(b) Speed at that time", R`\p{v = v_0 + at}`, R`\r{v} = 0~m/s + (\b{4.0~m/s²})(15~s) = 60~m/s`]],
     a: R`(a) $t = 15~s$. (b) $v = 60~m/s$`, w: R`Meeting means same place at the same time. The police car ends up at twice the car's speed, because its average speed from rest has to match the car's steady speed.` });
-  T("1-3", "Dropped from rest", R`"Dropped", "falls", "released".`, [R`$v_0 = 0$ and the acceleration is $g$ down.`, R`No time given: use $v² = 2gh$ and take the root.`, R`Time wanted: use $h = \frac{1}{2}gt²$.`].map(s => s.replace("$h = \\frac{1}{2}gt²$", "$h = \\frac{1}{2}gt^2$")), 0);
+  T("1-3", "Dropped from rest", R`"Dropped", "falls" or "released", from something that is not moving.`, [R`$v_0 = 0$ and the acceleration is $g$ down.`, R`No time given: use $v² = 2gh$ and take the root.`, R`Time wanted: use $h = \frac{1}{2}gt²$.`].map(s => s.replace("$h = \\frac{1}{2}gt²$", "$h = \\frac{1}{2}gt^2$")), 0);
   T("1-3", "Thrown straight up and caught", R`Up, then back to the same height.`, [R`At the top $v = 0$ and $a$ is still $g$ down.`, R`Find the time up, then double it.`, R`It returns at its launch speed.`], {
     q: R`A 0.15 kg ball is thrown straight up at 20 m/s and caught at the same height. Find (a) its greatest height, (b) its time in the air and (c) its acceleration at the top.`,
     g: [R`v_0 = \b{+20~m/s}\t{ (up is +)}`, G], f: [R`#(a) $H$  (b) the total time  (c) $a$ at the top`],
@@ -133,7 +133,7 @@
     g: [R`m_1 = \b{6.0~kg}\t{ at }x_1 = \b{−0.40~m}`, R`m_2 = \b{4.0~kg}`, R`x_{cm} = \b{0~m}`], f: [R`#the position $x_2$`],
     s: [["Write the center of mass and set it to zero", R`\p{0 = \frac{m_1x_1 + m_2x_2}{m_1 + m_2}}`, R`\p{x_2 = \frac{−m_1x_1}{m_2}}`], ["Put the numbers in", R`\r{x_2} = \frac{−(\b{6.0~kg})(\b{−0.40~m})}{\b{4.0~kg}} = 0.60~m`]],
     a: R`$0.60~m$ to the right of the middle`, w: R`The lighter mass has to sit farther away, like a small person on the long side of a seesaw.` });
-  T("2-1", "Parts move, center of mass stays put", R`People walking on a boat, or two skaters pulling a rope, with no outside force along the motion.`, [R`Check that no outside force acts along the line.`, R`Then the center of mass does not move.`, R`$m_1Δx_1 + m_2Δx_2 = 0$, with both measured from the ground.`], {
+  T("2-1", "Parts move, center of mass stays put", R`People walking on a boat, or two skaters pulling a rope, with no outside force along the motion.`, [R`Check that no outside force acts along the line and that everything starts at rest.`, R`Then the center of mass does not move. (If it was already moving, it keeps the same velocity.)`, R`$m_1Δx_1 + m_2Δx_2 = 0$, with both measured from the ground.`], {
     q: R`A 60 kg skater and an 80 kg skater stand at rest 7.0 m apart on frictionless ice and pull on a rope between them until they meet. How far does the 60 kg skater slide?`,
     g: [R`m_1 = \b{60~kg}`, R`m_2 = \b{80~kg}`, R`d = \b{7.0~m}`, R`#no friction, both start at rest`], f: [R`#the distance $r_1$ the 60 kg skater slides`],
     fbd: () => fbd("the 60 kg skater", [["F_g = 600 N", -90, 600, "f-w"], ["F_N = 600 N", 90, 600, "f-n"], ["F_T", 0, 300, "f-t"]], { cap: "Forces on the 60 kg skater. The rope is inside the two-skater system." }),
@@ -192,7 +192,7 @@
     fbd: () => fbd("the sign", [["F_g = 100 N", -90, 100, "f-w"], ["F_A = 80 N", 127, 80, "f-t"], ["F_B = 60 N", 37, 60, "f-t"]]),
     s: [["Horizontal balance", R`\p{F_A \cosθ_A = F_B \cosθ_B}`, R`F_B = F_A\frac{\b{0.60}}{\b{0.80}} = 0.75F_A`], ["Vertical balance", R`\p{F_A \sinθ_A + F_B \sinθ_B = mg}`, R`(\b{0.80})F_A + (\b{0.60})(0.75F_A) = (\b{10~kg})(\b{10~m/s²})`, R`1.25F_A = 100~N`], ["Solve", R`\r{F_A} = \frac{100~N}{1.25} = 80~N`, R`\r{F_B} = 0.75(80~N) = 60~N`]],
     a: R`$F_A = 80~N$ and $F_B = 60~N$`, w: R`Two unknowns need two equations, and the two directions give you exactly two. The steeper cable carries more of the weight.` });
-  T("2-4", "Moving at a constant velocity", R`"Constant speed", "steady", "terminal". Not accelerating.`, [R`Constant velocity means $ΣF = 0$, the same as at rest.`, R`Balance each direction.`], {
+  T("2-4", "Moving at a constant velocity", R`"Constant speed in a straight line", "steady velocity", "terminal". Not accelerating.`, [R`Constant velocity means $ΣF = 0$, the same as at rest.`, R`Balance each direction.`], {
     q: R`A 15 kg box is pulled across a level floor at a steady 2.0 m/s by a rope with 50 N at 37° above the horizontal. Find (a) the friction force and (b) the coefficient of kinetic friction. Use sin 37° = 0.60 and cos 37° = 0.80.`,
     g: [R`m = \b{15~kg}`, R`F_T = \b{50~N}\t{ at }\b{37°}`, R`v = \b{2.0~m/s}\t{, constant}`, G], f: [R`#(a) $F_f$  (b) $μ_k$`],
     fbd: () => fbd("the box", [["F_g = 150 N", -90, 150, "f-w"], ["F_N = 120 N", 90, 120, "f-n"], ["F_T = 50 N", 37, 50, "f-t"], ["F_f = 40 N", 180, 40, "f-f"]]),
@@ -233,7 +233,7 @@
     g: [R`m_1 = \b{5.0~kg}\t{ on the ramp}`, R`m_2 = \b{6.0~kg}\t{ hanging}`, R`μ_s = \b{0.50}, μ_k = \b{0.25}`, R`θ = \b{37°}`, G], f: [R`#(a) does it move?  (b) $a$  (c) $F_T$`],
     fbd: () => fbd("the block on the ramp", [["F_g = 50 N", -90, 50, "f-w"], ["F_N = 40 N", 127, 40, "f-n"], ["F_T = 49 N", 37, 49.1, "f-t"], ["F_f = 10 N", 217, 10, "f-f", { lx: -8, ly: 14, a: "end" }]], { ramp: 37 }),
     s: [["(a) Which way does it want to go?", R`m_2g = (\b{6.0~kg})(\b{10~m/s²}) = 60~N`, R`m_1g \sinθ = (\b{5.0~kg})(\b{10~m/s²})(\b{0.60}) = 30~N`, R`\t{difference} = 60~N − 30~N = 30~N\t{, up the ramp}`], ["Compare with the static limit", R`\p{F_{fs,max} = μ_sm_1g \cosθ}`, R`F_{fs,max} = (\b{0.50})(\b{5.0~kg})(\b{10~m/s²})(\b{0.80}) = 20~N`, R`#30 N is more than 20 N, so it moves.`], ["(b) Kinetic friction, then the whole system", R`\p{F_{fk} = μ_km_1g \cosθ}`, R`F_{fk} = (\b{0.25})(\b{5.0~kg})(\b{10~m/s²})(\b{0.80}) = 10~N`, R`\p{a = \frac{m_2g − m_1g \sinθ − F_{fk}}{m_1 + m_2}}`, R`\r{a} = \frac{60~N − 30~N − 10~N}{\b{5.0~kg} + \b{6.0~kg}} = 1.82~m/s²`], ["(c) The hanging block", R`\p{F_T = m_2(g − a)}`, R`\r{F_T} = (\b{6.0~kg})(\b{10~m/s²} − 1.82~m/s²) = 49~N`]],
-    a: R`(a) Yes, up the ramp. (b) $a = 1.8~m/s²$. (c) $F_T = 49~N$`, w: R`Friction never starts motion. First see which way things would go without it, then let friction argue against that.` });
+    a: R`(a) Yes, up the ramp. (b) $a = 1.8~m/s²$. (c) $F_T = 49~N$`, w: R`Here friction only resists sliding between the block and the ramp. First see which way things would go without it, then let friction argue against that.` });
   T("2-5", "Two blocks on two ramps", R`A rope over the top of a double slope.`, [R`Each block pulls with its own $mg \sinθ$.`, R`Bigger pull wins. Divide the difference by the total mass.`], {
     q: R`A 4.0 kg block on a frictionless 30° ramp is tied over a pulley to a 5.0 kg block on a frictionless 53° ramp on the other side. Find (a) the acceleration and (b) the tension. Use sin 53° = 0.80.`,
     g: [R`m_1 = \b{4.0~kg}\t{ at }\b{30°}`, R`m_2 = \b{5.0~kg}\t{ at }\b{53°}`, R`#no friction`, G], f: [R`#(a) $a$  (b) $F_T$`],
@@ -246,10 +246,10 @@
     q: R`Two 50 kg students stand with their centers 1.0 m apart. (a) Find the gravitational force between them. (b) Compare it with the weight of one student.`,
     g: [R`m_1 = m_2 = \b{50~kg}`, R`r = \b{1.0~m}`, R`G = \b{6.67 × 10^{−11}~N·m²/kg²}`, G], f: [R`#(a) $F_g$ between them  (b) the ratio`],
     fbd: () => fbd("one student (the other is to the right)", [["F_g = 500 N", -90, 500, "f-w"], ["F_N = 500 N", 90, 500, "f-n"]], { cap: "Forces on one student. The pull of the other is far too small to draw." }),
-    s: [["(a) Newton's law of gravitation", R`\p{F_g = \frac{Gm_1m_2}{r^2}}`, R`\r{F_g} = \frac{(\b{6.67 × 10^{−11}~N·m²/kg²})(\b{50~kg})(\b{50~kg})}{(\b{1.0~m})^2} = 1.7 × 10^{−7}~N`], ["(b) Compare with the weight", R`\p{F_g = mg}`, R`F_g = (\b{50~kg})(\b{10~m/s²}) = 500~N`, R`\frac{500~N}{1.7 × 10^{−7}~N} = 2.9 × 10^{9}`]],
+    s: [["(a) Newton's law of gravitation", R`\p{F_g = \frac{Gm_1m_2}{r^2}}`, R`\r{F_g} = \frac{(\b{6.67 × 10^{−11}~N·m²/kg²})(\b{50~kg})(\b{50~kg})}{(\b{1.0~m})^2} = 1.7 × 10^{−7}~N`], ["(b) Compare with the weight", R`\p{F_g = mg}`, R`F_g = (\b{50~kg})(\b{10~m/s²}) = 500~N`, R`\frac{500~N}{1.67 × 10^{−7}~N} = 3.0 × 10^{9}`]],
     a: R`(a) $1.7 × 10^{−7}~N$. (b) The weight is about 3 billion times larger`, w: R`$G$ is tiny, so gravity only matters when at least one of the objects is enormous, like a planet.` });
   T("2-6", "Field strength and weight on a planet", R`A planet's mass and radius are given.`, [R`$g = GM/r²$ with $r$ from the center.`, R`Weight is $m$ times that $g$. Mass does not change.`], 0);
-  T("2-6", "Ratios: twice the mass, three times the radius", R`"How many times", no real data.`, [R`Mass factor goes on top as it is.`, R`Distance factor goes on the bottom, squared.`], 1);
+  T("2-6", "Ratios: change the mass or the distance", R`"How many times", no real data.`, [R`Mass factor goes on top as it is.`, R`Distance factor goes on the bottom, squared.`], 1);
   T("2-6", "At what distance is gravity weaker by some factor?", R`The field or force is known and the distance is wanted.`, [R`Set up $g/g_0 = (R/r)²$.`, R`Take the square root before solving.`, R`Subtract the radius to get a height.`], {
     q: R`At what height above Earth's surface is the gravitational field strength one ninth of its surface value? Give your answer in Earth radii, then in meters. Earth's radius is 6.37 × 10⁶ m.`,
     g: [R`\frac{g}{g_0} = \b{\frac{1}{9}}`, R`R = \b{6.37 × 10^{6}~m}`], f: [R`#the height $h$`],
@@ -259,7 +259,7 @@
     q: R`Star B has 4 times the mass of star A. They are 9.0 × 10⁹ m apart. How far from A is the point between them where a spaceship feels no net gravity?`,
     g: [R`M_B = \b{4}M_A`, R`d = \b{9.0 × 10^{9}~m}`], f: [R`#the distance $x$ from A`],
     fbd: () => fbd("the ship (A on the left, B on the right)", [["pull of A", 180, 10, "f-w"], ["pull of B", 0, 10, "f-w"]]),
-    s: [["Set the pulls equal", R`\p{\frac{GM_Am}{x^2} = \frac{GM_Bm}{(d − x)^2}}`], [R`Cancel G and m, use M_B = 4M_A, and take the root`, R`(d − x)^2 = \b{4}x^2`, R`d − x = 2x`], ["Solve", R`\r{x} = \frac{d}{3} = \frac{\b{9.0 × 10^{9}~m}}{3} = 3.0 × 10^{9}~m`]],
+    s: [["Set the pulls equal", R`\p{\frac{GM_Am}{x^2} = \frac{GM_Bm}{(d − x)^2}}`], [R`Cancel $G$ and $m$, use $M_B = 4M_A$, and take the root`, R`(d − x)^2 = \b{4}x^2`, R`d − x = 2x`], ["Solve", R`\r{x} = \frac{d}{3} = \frac{\b{9.0 × 10^{9}~m}}{3} = 3.0 × 10^{9}~m`]],
     a: R`$x = 3.0 × 10^{9}~m$ from A, the smaller star`, w: R`At that point the ship is twice as far from B, so B's pull is cut by 4, which exactly undoes its 4 times larger mass.` });
   T("2-6", "Apparent weight and weightlessness", R`"Feels", "scale reads", "weightless", astronauts, falling elevators.`, [R`Apparent weight is the normal force, not the gravitational force.`, R`Weightless means $F_N = 0$, not $F_g = 0$.`], {
     q: R`A 70 kg astronaut floats inside a station where the gravitational field strength is 8.7 N/kg. Find (a) the gravitational force on the astronaut, (b) the astronaut's acceleration and (c) what a scale under their feet would read.`,

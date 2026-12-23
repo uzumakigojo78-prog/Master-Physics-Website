@@ -35,7 +35,7 @@
     ],
     mistakes: [
       { x: R`Dividing a mass by its position, or forgetting the last division.`, ok: R`Order: multiply each $m × x$, add, then divide once by the total mass. The unit check is (kg·m) ÷ kg = m.`, mine: true },
-      { x: R`Averaging the positions and ignoring the masses.`, ok: R`That only works if all the masses are equal.` },
+      { x: R`Averaging the positions and ignoring the masses.`, ok: R`You can count on that only when all the masses are equal.` },
       { x: R`Including a rope between two boxes as a force on the two-box system.`, ok: R`The rope is inside the system, so its pulls cancel. It appears only when you study one box alone.` }
     ],
     problems: [
@@ -118,7 +118,7 @@
       R`**Tension** ($F_T$) is the pull from a rope or string. Ropes can only pull, never push.`,
       R`**Friction** ($F_f$) acts along the surface and opposes sliding.`,
       R`A **contact force** needs touching. Gravity is a **long-range force** and works without touching.`,
-      R`Recipe: choose the object, draw a dot, draw the weight, then go around the edge and add one force for each thing that touches it.`,
+      R`Recipe: choose the object, draw a dot, draw the weight, then go around the edge and add the forces from each thing that touches it. A rough surface can give two: a normal force and friction.`,
       R`[o:Test every arrow: "What object is giving this force?"] If you cannot name one, delete the arrow. That is why "ma" and "centripetal force" never appear.`,
       R`On the AP exam, draw straight arrows that start on the dot, and do not draw components on the diagram.`
     ],
@@ -202,12 +202,12 @@
     points: [
       R`A **third-law pair** (or action–reaction pair) is the two forces in one interaction: A on B, and B on A.`,
       R`The two forces are always equal in size, opposite in direction, the same type, and they happen at the same time.`,
-      R`[o:They act on two different objects, so they never cancel each other.]`,
+      R`[o:They act on two different objects, so they never cancel on either object.] They add to zero only when both objects are inside the system you chose.`,
       R`To name the partner, swap the two names. "Earth pulls the book down" becomes "the book pulls Earth up".`,
       R`This holds whatever the masses are, and whether things are still, moving or accelerating.`,
       R`Equal forces do not mean equal accelerations. The smaller mass accelerates more, because $a = F/m$.`,
       R`You walk by pushing the ground backward. The ground pushes you forward.`,
-      R`An **ideal string** has almost no mass, so the tension is the same along its whole length.`
+      R`An **ideal string** has almost no mass and does not stretch. Because it has almost no mass, the tension is the same along its whole length.`
     ],
     analogy: R`**Pushing off a pool wall.** You push the wall one way and shoot off the other way. The wall did not decide to push you. Your push and its push are the same event, seen from two sides. You move and the wall does not because the wall is attached to the whole Earth.`,
     formulas: [
@@ -215,7 +215,7 @@
       { f: R`m_Aa_A = m_Ba_B`, m: R`With equal force sizes, mass times acceleration matches for both objects (sizes only).`, w: R`Two objects push each other and no other horizontal force acts.` }
     ],
     mistakes: [
-      { x: R`Saying the bigger or faster object pushes harder.`, ok: R`The forces are equal every time. The damage and the acceleration are different, because the masses are different.` },
+      { x: R`Saying the bigger or faster object pushes harder.`, ok: R`The forces are equal every time. If the masses are different, the accelerations are different. Damage also depends on how each object is built.` },
       { x: R`Calling the weight and the normal force on a book a third-law pair.`, ok: R`Both act on the same book, so they cannot be a pair. They are equal because the book is not accelerating (first law).` },
       { x: R`Asking "if the forces are equal and opposite, how does anything move?"`, ok: R`Look at one object at a time. Only one force of each pair acts on it.` }
     ],
@@ -266,7 +266,7 @@
         s += arr(cx + 34, cy, cx + 100, cy, "mv", "v stays the same", { lx: cx + 100, ly: cy - 14 });
         [0, 1, 2].forEach(k => { s += line(58 + k * 125, 160, 58 + (k + 1) * 125, 160, "ln") + line(58 + k * 125, 155, 58 + k * 125, 165, "ln") + line(58 + (k + 1) * 125, 155, 58 + (k + 1) * 125, 165, "ln"); });
         s += txt(58 + 62, 180, "equal gaps", { c: "lab" }) + txt(58 + 187, 180, "equal gaps", { c: "lab" });
-        return svg(620, 192, s, "An air hockey puck photographed at equal times. The gaps are equal. The normal force up and the weight down are the same length.");
+        return svg(620, 192, s, "A puck on frictionless ice photographed at equal times. The gaps are equal. The normal force up and the weight down are the same length.");
       },
       cap: R`A puck on frictionless ice, one flash per second. The forces balance, so the gaps never change. No forward force is needed.`
     }],
@@ -286,8 +286,8 @@
     ],
     mistakes: [
       { x: R`Believing that motion needs a force to keep going.`, ok: R`Things on Earth slow down because friction is a force. Take it away and they coast forever.` },
-      { x: R`Assuming two ropes each hold half the weight.`, ok: R`True only if they hang straight down. Tilted ropes also pull against each other, so each one needs more tension.` },
-      { x: R`Thinking "just about to slip" means it is already accelerating.`, ok: R`Right at the limit of static friction the forces still balance, so $a = 0$. Topic 2.7 covers this in detail.`, mine: true }
+      { x: R`Assuming two ropes each hold half the weight.`, ok: R`True only if they hang straight down with the weight centered between them. Ropes tilted at equal angles also pull against each other, so each tension is more than half the weight. At unequal angles the two tensions are different.` },
+      { x: R`Thinking "just about to slip" means it is already accelerating.`, ok: R`If the object is at rest on a surface that is not accelerating, the forces still balance right at the limit of static friction, so $a = 0$. Topic 2.7 covers this in detail.`, mine: true }
     ],
     problems: [{
       title: "A sign on two cables",
@@ -311,7 +311,7 @@
         [R`Forward, and equal to $mv$`, R`$mv$ is not a force. A net force shows up as a change in velocity.`]] },
       { q: R`A cable lifts an elevator upward at constant speed. How does the tension compare with the elevator's weight?`, o: [
         [R`The tension equals the weight`, R`Constant velocity means zero net force, so up balances down.`],
-        [R`The tension is greater, because it is moving up`, R`It would need to be greater only while speeding up on the way up.`],
+        [R`The tension is greater, because it is moving up`, R`Moving up does not need extra tension. The tension is greater only when the acceleration points up.`],
         [R`The tension is less, because it is already moving`, R`If it were less, the elevator would slow down.`],
         [R`You need the speed to decide`, R`Any constant speed gives the same result, zero net force.`]] },
       { q: R`A 40 N picture hangs from two cables. Each cable makes a 30° angle with the horizontal. What is the tension in each cable? (sin 30° = 0.50)`, o: [
@@ -367,8 +367,8 @@
       { f: R`a = \frac{(m_2 − m_1)g}{m_1 + m_2}`, m: R`Classic Atwood machine, with $m_2$ the heavier mass.`, w: R`Both masses hang.` },
       { f: R`F_T = \frac{2m_1m_2g}{m_1 + m_2}`, m: R`Tension in the classic Atwood machine.`, w: R`Both masses hang and you want the tension in one step.` },
       { f: R`a = \frac{m_2g}{m_1 + m_2}`, m: R`Block $m_1$ on a frictionless table pulled by a hanging block $m_2$.`, w: R`One on a smooth table, one hanging.` },
-      { f: R`a = \frac{m_2g − μ_km_1g}{m_1 + m_2}`, m: R`The same setup with kinetic friction on the table.`, w: R`One sliding on a rough table, one hanging.` },
-      { f: R`a = \frac{m_2g − m_1g \sinθ}{m_1 + m_2}`, m: R`Block $m_1$ on a frictionless ramp, $m_2$ hanging. If $a$ is negative, $m_1$ slides down the ramp.`, w: R`One on a smooth ramp, one hanging.` },
+      { f: R`a = \frac{m_2g − μ_km_1g}{m_1 + m_2}`, m: R`The same setup with kinetic friction on the table.`, w: R`One sliding toward the pulley on a rough table, one hanging.` },
+      { f: R`a = \frac{m_2g − m_1g \sinθ}{m_1 + m_2}`, m: R`Block $m_1$ on a frictionless ramp, $m_2$ hanging. If $a$ is negative, $m_1$ accelerates down the ramp.`, w: R`One on a smooth ramp, one hanging.` },
       { f: R`a = \frac{m_2g − m_1g \sinθ − μ_km_1g \cosθ}{m_1 + m_2}`, m: R`The ramp version with kinetic friction, when $m_1$ moves up the ramp.`, w: R`One sliding up a rough ramp, one hanging.` }
     ],
     mistakes: [
@@ -410,7 +410,7 @@
       },
       {
         title: "Table with friction and a hanging block",
-        q: R`A 5.0 kg block sits on a level table and is tied over an ideal pulley to a hanging 3.0 kg block. The block is sliding, and the coefficient of kinetic friction is 0.20. Find (a) the acceleration and (b) the tension.`,
+        q: R`A 5.0 kg block sits on a level table and is tied over an ideal pulley to a hanging 3.0 kg block. The 5.0 kg block is sliding toward the pulley, and the coefficient of kinetic friction is 0.20. Find (a) the acceleration and (b) the tension.`,
         given: [R`$m_1 = 5.0~kg$ (on the table)`, R`$m_2 = 3.0~kg$ (hanging)`, R`$μ_k = 0.20$`, R`$g = 10~m/s²$`],
         find: [R`(a) the acceleration $a$`, R`(b) the tension $F_T$`],
         fbd: () => fbd("the 5.0 kg block", [["F_g = 50 N", -90, 50, "f-w"], ["F_N = 50 N", 90, 50, "f-n"], ["F_T", 0, 22.5, "f-t"], ["F_f = 10 N", 180, 10, "f-f"]]) + fbd("the 3.0 kg block", [["F_g = 30 N", -90, 30, "f-w"], ["F_T", 90, 22.5, "f-t"]], { max: 50 }),
@@ -425,18 +425,18 @@
       },
       {
         title: "Exam level: ramp and hanging block",
-        q: R`A 6.0 kg block on a frictionless 30° ramp is tied over an ideal pulley at the top to a hanging 4.0 kg block. Find (a) the size and direction of the acceleration and (b) the tension.`,
+        q: R`A 6.0 kg block on a frictionless 30° ramp is tied over an ideal pulley at the top to a hanging 4.0 kg block. The blocks are released from rest. Find (a) the size and direction of the acceleration and (b) the tension.`,
         given: [R`$m_1 = 6.0~kg$ (on the ramp)`, R`$m_2 = 4.0~kg$ (hanging)`, R`$θ = 30°$, with $\sin30° = 0.500$`, R`no friction`, R`$g = 10~m/s²$`],
         find: [R`(a) the acceleration $a$ and its direction`, R`(b) the tension $F_T$`],
         fbd: () => fbd("the 6.0 kg block", [["F_g = 60 N", -90, 60, "f-w"], ["F_N", 120, 52, "f-n"], ["F_T", 30, 36, "f-t"]], { ramp: 30 }) + fbd("the 4.0 kg block", [["F_g = 40 N", -90, 40, "f-w"], ["F_T", 90, 36, "f-t"]], { max: 60 }),
         steps: [
-          ["Compare the two pulls on the rope", R`The hanging block pulls with its whole weight.`, R`$\p{F_{g2} = m_2g}$`, R`$F_{g2} = (\b{4.0~kg})(\b{10~m/s²}) = 40~N$`, R`The ramp block pulls back with only the part of its weight along the ramp.`, R`$\p{F_{g∥} = m_1g \sinθ}$`, R`$F_{g∥} = (\b{6.0~kg})(\b{10~m/s²})(\b{0.500}) = 30~N$`, R`40 N beats 30 N, so the hanging block goes down and the ramp block goes up the ramp.`],
+          ["Compare the two forces that drive the system", R`The whole weight of the hanging block drives the system one way.`, R`$\p{F_{g2} = m_2g}$`, R`$F_{g2} = (\b{4.0~kg})(\b{10~m/s²}) = 40~N$`, R`Only the part of the ramp block's weight along the ramp drives it the other way.`, R`$\p{F_{g∥} = m_1g \sinθ}$`, R`$F_{g∥} = (\b{6.0~kg})(\b{10~m/s²})(\b{0.500}) = 30~N$`, R`40 N beats 30 N, so the hanging block goes down and the ramp block goes up the ramp.`],
           ["(a) System acceleration", R`$\p{a = \frac{m_2g − m_1g \sinθ}{m_1 + m_2}}$`, R`$\r{a} = \frac{40~N − 30~N}{\b{6.0~kg} + \b{4.0~kg}}$`, R`$\r{a} = \frac{10~N}{10~kg} = 1.0~m/s²$`],
           ["(b) Hanging block alone, down positive", R`$\p{m_2g − F_T = m_2a}$`, R`$40~N − \r{F_T} = (\b{4.0~kg})(1.0~m/s²)$`, R`$\r{F_T} = 40~N − 4.0~N = 36~N$`],
           ["Check with the ramp block", R`$\p{F_T − m_1g \sinθ = m_1a}$`, R`$36~N − 30~N = 6.0~N$ and $(6.0~kg)(1.0~m/s²) = 6.0~N$. They match.`]
         ],
         ans: R`(a) $a = 1.0~m/s²$, with the hanging block moving down. (b) $F_T = 36~N$`,
-        why: R`The lighter block wins because the ramp supports part of the heavier block's weight. Compare the pulls along the rope, not the masses.`
+        why: R`The lighter block wins because the ramp supports part of the heavier block's weight. Compare these driving forces, not the masses.`
       }],
     quiz: [
       { q: R`A 50 kg person stands on a scale in an elevator that is moving down and slowing at 2.0 m/s². What does the scale read?`, o: [
