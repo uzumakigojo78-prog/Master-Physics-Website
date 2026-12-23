@@ -2,7 +2,9 @@
 
 An interactive study site for AP Physics 1, Units 1 to 3 (kinematics, forces, and work, energy and power).
 
-Open `index.html` in any browser. There is nothing to install and no login. Ratings and answers are saved in that browser.
+**Live site: https://uzumakigojo78-prog.github.io/Master-Physics-Website/**
+
+You can also download this repo and open `index.html` in any browser. There is nothing to install and no login. Ratings and answers are saved in that browser.
 
 ## What is in it
 
