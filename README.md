@@ -37,4 +37,10 @@ All numerical answers use g = 10 m/s².
 - `node tests/recalculate.cjs` works out the printed arithmetic again and compares it.
 - `node tests/browser.mjs` clicks through the site in Chrome. It needs `npm install --no-save playwright-core`.
 
-Fonts: Jost, Atkinson Hyperlegible Next and STIX Two Text, all under the SIL Open Font License.
+## License
+
+The code and the written content are under the [MIT License](LICENSE). Free to use, copy and change, with the copyright notice kept.
+
+The fonts in `fonts/` (Jost, Atkinson Hyperlegible Next and STIX Two Text) are not covered by the MIT License. Each is under the SIL Open Font License 1.1, and the license texts are in that folder.
+
+AP and College Board are trademarks of the College Board, which is not affiliated with this project and does not endorse it.
