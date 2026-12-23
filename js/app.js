@@ -7,9 +7,11 @@
 
   /* ---------- saving ---------- */
   const KEY = "ap1-study";
+  /* progress saved under an earlier key name: find it by its ending so it carries over */
+  const oldKey = suffix => { try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k !== "ap1-" + suffix && k.endsWith("-" + suffix)) return k; } } catch (e) { /* storage blocked */ } return null; };
   let store = { ratings: {}, quiz: {}, frq: {}, can: {} };
   let canSave = true;
-  try { const raw = JSON.parse(localStorage.getItem(KEY) || "null"); if (raw) store = Object.assign(store, raw); } catch (e) { canSave = false; }
+  try { const raw = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(oldKey("ap1") || KEY) || "null"); if (raw) store = Object.assign(store, raw); } catch (e) { canSave = false; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { canSave = false; } }
 
   const UNITS = {
